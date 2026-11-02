@@ -1,7 +1,14 @@
-import Catalogue from "./catalogue";
+import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
-import { ViewTransition } from "react";
+import { ArrowRight } from "lucide-react";
+import { PageCanvas } from "../components/page-canvas";
+import { PropertyCard } from "../components/property-card";
+import { properties, districts } from "../lib/properties";
+import { CatalogueContents, CatalogueFilters } from "./catalogue-filters";
 
-export default function ApartmentsPage() {
-  return <ViewTransition default="site-page"><main className="archive-page"><header className="archive-page__nav"><Link className="archive-brand archive-brand--ink" href="/" aria-label="На главную">К.</Link><span>Архив выбора</span><Link className="nav-cta" href="/podbor">Написать</Link></header><section className="archive-page__intro"><p className="archive-kicker">Подборка квартир</p><h1>Варианты,<br /><em>к которым</em><br />стоит вернуться.</h1><p>Это демонстрационные примеры того, как будет выглядеть рабочая подборка. Актуальные данные и статус появятся после наполнения каталога.</p></section><Catalogue /><section className="archive-page__outro"><p className="archive-kicker">Не увидели своё</p><h2>Подбор не заканчивается<br />на тем, что уже есть <em>в архиве.</em></h2><Link className="archive-button archive-button--dark" href="/podbor">Рассказать о задаче</Link></section></main></ViewTransition>;
+export const metadata: Metadata = { title: "Квартиры — Имя Риелтора · Уфа" };
+export default function CataloguePage() {
+  const entries = properties.map((item, index) => ({ id: item.id, rooms: item.rooms, price: item.price, districtSlug: item.districtSlug, card: <PropertyCard property={item} headingLevel={2} eager={index === 0} /> }));
+  return <PageCanvas><main className="page-shell catalogue-page"><header className="page-heading"><h1>Квартиры, которые стоит сравнить</h1><p>Начните с того, что важно вам. Планировку, район и условия покупки обсудим вместе.</p></header><noscript><p className="notice">Все квартиры доступны ниже. Для фильтрации включите JavaScript.</p></noscript><Suspense fallback={<CatalogueContents entries={entries} districts={districts} />}><CatalogueFilters entries={entries} districts={districts} /></Suspense><section className="inline-invitation"><h2>Нужен другой вариант?</h2><p>Не обязательно начинать с готового списка. Расскажите о своей задаче — соберём ориентиры для подбора.</p><Link href="/podbor" className="button button-light">Составить запрос <ArrowRight /></Link></section></main></PageCanvas>;
 }

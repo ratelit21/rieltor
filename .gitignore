@@ -1,7 +1,6 @@
 # Secrets and local configuration
 .env
 .env.*
-!.env.example
 .envrc
 *.pem
 *.key
@@ -14,36 +13,21 @@ credentials/
 service-account*.json
 firebase-adminsdk*.json
 
-# Local development files
-.agents/
-.co[d]ex/
-.cu[r]sor/
-.omo/
-AGENTS.md
-bin/co[d]ex-rieltor
-docs/studio/
-realtor_site_bot_full_plan.md
-
 # Dependencies and build outputs
 node_modules/
 .next/
+.next-export/
 out/
 dist/
 coverage/
+*.tsbuildinfo
 
 # OS and editor files
 .DS_Store
 .idea/
 .vscode/
 
-# Local credentials and runtime data
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-*.p12
-*.pfx
+# Local runtime data and backups
 id_rsa
 id_ed25519
 **/secrets/
@@ -68,5 +52,3 @@ id_ed25519
 *.sql.gz
 /client-exports/
 .playwright-cli/
-.a[i]-web-studio-backup/
-# End local credentials and runtime data

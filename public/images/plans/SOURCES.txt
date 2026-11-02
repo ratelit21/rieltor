@@ -1,0 +1,15 @@
+Floor-plan source drawings: Innerscene Drawing Library, CC0 (public domain).
+Retrieved 2026-11-02. Cropped and rasterized from the original DXF files;
+white background removed without changing the source floor layout.
+
+Studio, nominal 28 m2:
+https://www.innerscene.com/tools/library/drawings/micro-studio-apartment-28-m2-07fd120c
+
+One bedroom plus living room, nominal 55 m2:
+https://www.innerscene.com/tools/library/drawings/one-bedroom-apartment-55-m2-3b0154c7
+
+Two bedrooms plus living room, nominal 80 m2:
+https://www.innerscene.com/tools/library/drawings/two-bedroom-apartment-80-m2-d5edb275
+
+All catalogue entries are demonstration records. Prices, districts, completion
+and orientation are illustrative; these drawings are not actual sale listings.

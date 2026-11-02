@@ -1,17 +1,10 @@
 import type { NextConfig } from "next";
 
-const isGitHubPages = process.env.GITHUB_ACTIONS === "true";
-
+const staticExport = process.env.STATIC_EXPORT === "true";
 const nextConfig: NextConfig = {
-  output: "export",
-  trailingSlash: true,
-  images: { unoptimized: true },
-  ...(isGitHubPages
-    ? {
-        basePath: "/rieltor",
-        assetPrefix: "/rieltor/",
-      }
-    : {}),
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "",
+  ...(staticExport ? { output: "export", trailingSlash: true, distDir: ".next-export" } : {}),
+  images: { unoptimized: staticExport },
 };
 
 export default nextConfig;
