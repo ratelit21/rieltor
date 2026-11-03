@@ -16,6 +16,7 @@ export function Hero() {
         <figcaption>Портрет — иллюстрация</figcaption>
       </figure>
       <div className="hero-introduction">
+        <p className="hero-person"><strong>Имя Риелтора</strong><span>Личный риелтор · Уфа</span></p>
         <p>Разбираю варианты вместе с вами — от первого вопроса до выбора квартиры.</p>
       </div>
     </section>

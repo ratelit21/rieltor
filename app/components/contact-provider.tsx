@@ -57,7 +57,7 @@ export function ContactProvider({ children, properties }: { children: ReactNode;
         <div className="contact-dialog-surface"><div className="contact-dialog-top"><p className="eyebrow">Личный риелтор · Уфа</p><button className="icon-button" type="button" aria-label="Закрыть форму" onClick={() => dialog.current?.close()}><X aria-hidden="true" /></button></div>
           <h2 id="contact-dialog-title" ref={heading} tabIndex={-1}>Связаться с риелтором</h2>
           <ContactCall />
-          <p id="contact-dialog-description">Или оставьте контакт</p>
+          <p id="contact-dialog-description" className="contact-form-divider">Или оставьте контакт</p>
           {active && <ContactForm key={active.slug ?? "general"} property={property} onComplete={completeContact} />}
         </div>
       </dialog>

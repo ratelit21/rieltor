@@ -22,6 +22,7 @@
   --small-size: 14px;
   --faq-question-size: 18px;
   --compact-price-size: clamp(24px, 6.8vw, 28px);
+  --person-name-size: 22px;
   --leading: 1.55;
   --meta-leading: 1.5;
   --weight-normal: 400;
@@ -113,6 +114,9 @@ svg { width: 24px; height: 24px; stroke-width: 1.5; flex-shrink: 0; }
 .hero-portrait figcaption { position: absolute; left: 12px; bottom: 12px; padding: 3px 7px; background: #fffcf8e6; color: var(--muted); border-radius: 4px; font-size: var(--small-size); }
 .hero-introduction { min-width: 0; }
 .hero-introduction p { font-size: var(--control-size); line-height: 1.5; }
+.hero-person { display: grid; gap: 5px; margin-bottom: 14px; }
+.hero-person strong { font-family: var(--font-display); font-size: var(--person-name-size); font-weight: var(--weight-display); line-height: 1.2; letter-spacing: -.025em; }
+.hero-person span { color: var(--muted); font-size: var(--small-size); }
 .home-section { width: 100%; max-width: 1440px; margin: 0 auto; padding: 30px var(--page-gutter); }
 .home-catalogue { padding-top: 20px; }
 .home-catalogue .section-heading h2 { font-size: 34px; }
@@ -252,7 +256,7 @@ select { width: 100%; min-height: 48px; padding: 8px 32px 8px 12px; }
 .selection-page { display: flex; justify-content: center; padding-top: 30px; padding-bottom: 48px; }
 .contact-page-content { width: 100%; max-width: 640px; padding: 30px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--raised); box-shadow: var(--panel-shadow); }
 .contact-heading h1 { margin: 10px 0 24px; font-size: clamp(34px, 4vw, 44px); }
-.contact-page-intro { margin-top: 20px; color: var(--muted); font-size: var(--control-size); }
+.contact-form-divider { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: var(--control-size); }
 .contact-back { margin-top: 22px; font-size: var(--small-size); }
 .contact-channels { display: grid; gap: 10px; }
 .contact-channel { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 12px 16px; border: 1px solid var(--panel-border); border-radius: 7px; background: var(--raised); color: var(--ink); text-align: left; font-size: var(--control-size); line-height: 1.4; }
@@ -261,10 +265,8 @@ select { width: 100%; min-height: 48px; padding: 8px 32px 8px 12px; }
 .contact-channel > span > span { display: block; margin-top: 3px; font-size: var(--label-size); }
 .contact-channel svg { width: 22px; height: 22px; }
 .contact-channel small { font-size: var(--small-size); font-weight: var(--weight-normal); }
-.contact-phone { color: var(--raised); background: var(--ink); border-color: var(--ink); }
-.contact-phone > span > span, .contact-phone small { color: #ecddd4; }
-.contact-phone:hover { background: var(--hover); }
-.contact-telegram:hover { background: var(--surface); }
+.contact-channel > span > span, .contact-channel small { color: var(--muted); }
+.contact-channel:hover { background: var(--surface); border-color: var(--ink); }
 .contact-channel-notice { font-size: var(--small-size); line-height: 1.5; color: var(--muted); }
 .contact-form { display: grid; gap: 18px; margin-top: 20px; }
 .contact-field { display: grid; gap: 7px; }
@@ -420,10 +422,10 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 700px) {
   :root { --page-gutter: 20px; --display-size: 34px; --heading-size: 27px; --hero-size: 36px; --header-offset: 140px; --faq-question-size: 17px; }
-  .site-header { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; padding: calc(12px + env(safe-area-inset-top)) var(--page-gutter) 8px; gap: 6px 8px; }
+  .site-header { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; padding: calc(10px + env(safe-area-inset-top)) var(--page-gutter) 6px; gap: 4px 8px; }
   .brand { grid-column: 1 / 4; grid-row: 1; }
   .brand-name { font-size: 21px; }
-  .brand-caption { margin-top: 6px; }
+  .brand-caption { margin-top: 2px; }
   .site-nav { display: contents; font-size: var(--label-size); }
   .site-nav > a { grid-row: 2; justify-content: center; min-height: 44px; }
   .site-nav > a:nth-child(1) { grid-column: 1 / 3; }

@@ -12,7 +12,7 @@ export function Brief({ selectedProperty, unknownProperty }: { selectedProperty:
     <div className="contact-page-content">
       <header className="contact-heading"><p className="eyebrow">Личный риелтор · Уфа</p><h1>Связаться с риелтором</h1></header>
       <ContactCall />
-      <p className="contact-page-intro">Или оставьте контакт — я свяжусь с вами.</p>
+      <p className="contact-form-divider">Или оставьте контакт — я свяжусь с вами.</p>
       {unknownProperty && <p className="notice">Квартира по этой ссылке не найдена. Можно задать общий вопрос или <Link href="/kvartiry">выбрать другую</Link>.</p>}
       <ContactForm property={selectedProperty} onComplete={completeContact} />
       <Link className="back-link contact-back" href="/kvartiry"><ArrowLeft aria-hidden="true" />Посмотреть квартиры</Link>
