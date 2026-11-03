@@ -28,7 +28,7 @@
   --weight-normal: 400;
   --weight-medium: 500;
   --weight-display: 500;
-  --page-gutter: clamp(24px, 5.5vw, 80px);
+  --page-gutter: max(clamp(24px, 5.5vw, 80px), env(safe-area-inset-left), env(safe-area-inset-right));
   --radius: 16px;
   --header-offset: 112px;
 }
@@ -85,6 +85,7 @@ svg { width: 24px; height: 24px; stroke-width: 1.5; flex-shrink: 0; }
 .site-header::before { content: ""; position: absolute; z-index: -1; inset: 0 calc((100% - 100vw) / 2) -24px; background: linear-gradient(to bottom, var(--canvas-light) 0%, #f8dcc5 calc(100% - 24px), #f8dcc500 100%); opacity: 0; pointer-events: none; }
 .site-header[data-ready="true"]::before { transition: opacity .2s; }
 .site-header[data-scrolled="true"]::before { opacity: 1; }
+.header-background, .section-navigation-cover { display: none; }
 .brand { display: flex; flex-direction: column; justify-content: center; min-height: 44px; width: fit-content; line-height: 1.2; flex-shrink: 0; }
 .brand-name { font-family: var(--font-display); font-size: 25px; font-weight: var(--weight-display); letter-spacing: -.045em; }
 .brand-caption { margin-top: 6px; font-size: var(--small-size); color: var(--muted); }
@@ -438,7 +439,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .site-footer { flex-wrap: wrap; }
 }
 @media (max-width: 700px) {
-  :root { --page-gutter: 20px; --display-size: 34px; --heading-size: 27px; --hero-size: 36px; --header-offset: 112px; --faq-question-size: 17px; }
+  :root { --page-gutter: max(20px, env(safe-area-inset-left), env(safe-area-inset-right)); --display-size: 34px; --heading-size: 27px; --hero-size: 36px; --header-offset: calc(112px + env(safe-area-inset-top)); --faq-question-size: 17px; }
+  html, body { background-color: var(--canvas-light); }
   .site-header { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; padding: calc(10px + env(safe-area-inset-top)) var(--page-gutter) 6px; gap: 4px 8px; }
   .brand { grid-column: 1 / 4; grid-row: 1; }
   .brand-name { font-size: 21px; }
@@ -452,6 +454,14 @@ body:has(dialog[open]) { overflow: hidden; }
   .site-header[data-scrolled="true"] { padding-top: calc(4px + env(safe-area-inset-top)); padding-bottom: 4px; row-gap: 0; margin-bottom: 14px; }
   .site-header[data-scrolled="true"] .brand-caption { display: none; }
   .site-header[data-scrolled="true"] .nav-contact { min-height: 44px; padding-block: 9px; }
+  .site-header::before { display: none; }
+  .header-background, .section-navigation-cover { background: radial-gradient(ellipse 520px 800px at 30% 100px, var(--canvas-light), transparent 100%), var(--canvas); isolation: isolate; overflow: hidden; }
+  .header-background { display: block; position: absolute; z-index: -1; inset: 0 0 -24px; pointer-events: none; opacity: 0; mask-image: linear-gradient(#000 calc(100% - 24px), transparent); }
+  .site-header[data-ready="true"] > .header-background { transition: opacity .2s; }
+  .site-header[data-scrolled="true"] > .header-background { opacity: 1; }
+  .section-navigation-cover { position: fixed; z-index: 9; inset: 0; }
+  html[data-section-navigation="pending"] .section-navigation-cover,
+  html[data-section-navigation] [data-home-entrance] .section-navigation-cover { display: block; }
   .page-canvas { background: radial-gradient(ellipse 520px 800px at 30% 100px, var(--canvas-light), transparent 100%), var(--canvas); }
   .page-leaves-top { right: -70px; top: -60px; width: 280px; height: 190px; opacity: .55; mask-image: radial-gradient(ellipse at 65% 0%, #000 15%, transparent 67%); }
   .page-leaves-side, .page-leaves-bottom { --leaf-tile-height: 520px; }
@@ -565,7 +575,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .contact-dialog .contact-field { gap: 5px; }
   .contact-dialog .contact-field input { min-height: 46px; padding-block: 10px; }
   .contact-dialog .contact-field textarea { height: 64px; min-height: 64px; padding-block: 8px; }
-  .site-footer { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 8px 0; }
+  .site-footer { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); }
   .footer-brand { font-size: var(--label-size); }
   .site-footer nav { font-size: var(--small-size); }
   .site-footer > p { grid-column: 1 / -1; }

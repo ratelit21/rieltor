@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ContactProvider } from "./components/contact-provider";
 import { properties } from "./lib/properties";
@@ -11,6 +11,13 @@ const onest = localFont({ src: "../public/fonts/Onest-variable.ttf", variable: "
 export const metadata: Metadata = {
   title: "Имя Риелтора — новостройки Уфы",
   robots: { index: false, follow: false },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [{ media: "(max-width: 700px)", color: "#fff0dd" }],
 };
 
 const prepareEntrance = prepareHomeEntrance(withBasePath("/"));

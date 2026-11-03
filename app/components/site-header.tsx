@@ -6,6 +6,24 @@ import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { ContactButton } from "./contact-link";
 import { HomeLink } from "./home-link";
+import { SiteScenery } from "./site-scenery";
+
+let sectionNavigationTimeout: number | undefined;
+function finishSectionNavigation() {
+  delete document.documentElement.dataset.sectionNavigation;
+  window.clearTimeout(sectionNavigationTimeout);
+  sectionNavigationTimeout = undefined;
+}
+function prepareSectionNavigation() {
+  if (!matchMedia("(max-width: 700px)").matches) return;
+  document.documentElement.dataset.sectionNavigation = "pending";
+  window.clearTimeout(sectionNavigationTimeout);
+  sectionNavigationTimeout = window.setTimeout(() => {
+    if (document.documentElement.hasAttribute("data-section-navigation")) {
+      document.documentElement.dataset.sectionNavigation = "waiting";
+    }
+  }, 4000);
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -36,11 +54,13 @@ export function SiteHeader() {
     setScrolled(window.scrollY > (sentinel.current?.offsetHeight ?? 96));
     setHeaderReady(false);
     // Paint the destination's header before enabling its normal scroll fade.
-    let readyFrame = 0;
-    const frame = requestAnimationFrame(() => {
-      readyFrame = requestAnimationFrame(() => setHeaderReady(true));
+    let remainingFrames = document.documentElement.hasAttribute("data-section-navigation") ? 3 : 2;
+    let frame = requestAnimationFrame(function settle() {
+      if (--remainingFrames) { frame = requestAnimationFrame(settle); return; }
+      setHeaderReady(true);
+      if (pathname === "/" && document.querySelector("[data-home-entrance]")) finishSectionNavigation();
     });
-    return () => { cancelAnimationFrame(frame); cancelAnimationFrame(readyFrame); };
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
   useEffect(() => {
     const target = sentinel.current;
@@ -54,11 +74,12 @@ export function SiteHeader() {
   }, []);
   return (
     <><div ref={sentinel} className="header-sentinel" aria-hidden="true" /><header className="site-header" data-scrolled={scrolled} data-ready={headerReady}>
+      <div className="header-background" aria-hidden="true"><SiteScenery /></div>
       <HomeLink className="brand" label="Имя Риелтора — главная"><span className="brand-name">Имя Риелтора</span><span className="brand-caption">Личный риелтор · Уфа</span></HomeLink>
       <nav className="site-nav" aria-label="Основная навигация">
-        <Link href="/kvartiry" aria-current={pathname.startsWith("/kvartiry") ? "page" : undefined}>Квартиры</Link>
-        {pathname === "/" ? <a href="#about" onClick={scrollToSection}>Обо мне</a> : <Link href="/#about" scroll={false}>Обо мне</Link>}
-        {pathname === "/" ? <a href="#questions" onClick={scrollToSection}>Вопросы</a> : <Link href="/#questions" scroll={false}>Вопросы</Link>}
+        <Link href="/kvartiry" onNavigate={finishSectionNavigation} aria-current={pathname.startsWith("/kvartiry") ? "page" : undefined}>Квартиры</Link>
+        {pathname === "/" ? <a href="#about" onClick={scrollToSection}>Обо мне</a> : <Link href="/#about" scroll={false} onNavigate={prepareSectionNavigation}>Обо мне</Link>}
+        {pathname === "/" ? <a href="#questions" onClick={scrollToSection}>Вопросы</a> : <Link href="/#questions" scroll={false} onNavigate={prepareSectionNavigation}>Вопросы</Link>}
         <ContactButton className="nav-contact">Связаться <MessageCircle aria-hidden="true" /></ContactButton>
       </nav>
     </header></>
