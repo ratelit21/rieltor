@@ -47,7 +47,7 @@ function runHomeEntrance(homePath: string, curves: EntranceEasing) {
   const html = document.documentElement;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-  if (location.pathname.replace(/\/$/, "") !== homePath.replace(/\/$/, "") || location.hash || motion.matches || navigation?.type === "back_forward" || !Element.prototype.animate) return;
+  if (location.pathname.replace(/\/$/, "") !== homePath.replace(/\/$/, "") || motion.matches || navigation?.type === "back_forward" || !Element.prototype.animate) return;
 
   html.dataset.entrance = "pending";
   let scene: HTMLElement | null = null;

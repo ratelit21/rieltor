@@ -82,7 +82,8 @@ svg { width: 24px; height: 24px; stroke-width: 1.5; flex-shrink: 0; }
 /* The sticky header has no enclosing panel or hard lower edge. */
 .header-sentinel { position: absolute; top: 0; width: 1px; height: 96px; pointer-events: none; }
 .site-header { position: sticky; top: 0; z-index: 10; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; max-width: 1440px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) var(--page-gutter) 20px; }
-.site-header::before { content: ""; position: absolute; z-index: -1; inset: 0 calc((100% - 100vw) / 2) -24px; background: linear-gradient(to bottom, var(--canvas-light) 0%, #f8dcc5 calc(100% - 24px), #f8dcc500 100%); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.site-header::before { content: ""; position: absolute; z-index: -1; inset: 0 calc((100% - 100vw) / 2) -24px; background: linear-gradient(to bottom, var(--canvas-light) 0%, #f8dcc5 calc(100% - 24px), #f8dcc500 100%); opacity: 0; pointer-events: none; }
+.site-header[data-ready="true"]::before { transition: opacity .2s; }
 .site-header[data-scrolled="true"]::before { opacity: 1; }
 .brand { display: flex; flex-direction: column; justify-content: center; min-height: 44px; width: fit-content; line-height: 1.2; flex-shrink: 0; }
 .brand-name { font-family: var(--font-display); font-size: 25px; font-weight: var(--weight-display); letter-spacing: -.045em; }
@@ -437,7 +438,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .site-footer { flex-wrap: wrap; }
 }
 @media (max-width: 700px) {
-  :root { --page-gutter: 20px; --display-size: 34px; --heading-size: 27px; --hero-size: 36px; --header-offset: 140px; --faq-question-size: 17px; }
+  :root { --page-gutter: 20px; --display-size: 34px; --heading-size: 27px; --hero-size: 36px; --header-offset: 112px; --faq-question-size: 17px; }
   .site-header { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; padding: calc(10px + env(safe-area-inset-top)) var(--page-gutter) 6px; gap: 4px 8px; }
   .brand { grid-column: 1 / 4; grid-row: 1; }
   .brand-name { font-size: 21px; }
