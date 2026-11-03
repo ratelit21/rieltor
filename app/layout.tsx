@@ -17,5 +17,5 @@ const prepareEntrance = prepareHomeEntrance(withBasePath("/"));
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const contactProperties = properties.map(({ slug, title, complex }) => ({ slug, title, complex }));
-  return <html lang="ru" className={onest.variable} data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: prepareEntrance }} /></head><body><ContactProvider properties={contactProperties}>{children}</ContactProvider></body></html>;
+  return <html lang="ru" className={onest.variable} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: prepareEntrance }} /></head><body><ContactProvider properties={contactProperties}>{children}</ContactProvider></body></html>;
 }

@@ -73,7 +73,7 @@ function runHomeEntrance(homePath: string, curves: EntranceEasing) {
   function onLoad() { if (!preparing) finish(); }
   function onNavigate(event: MouseEvent) {
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
-    if (link && new URL(link.href, location.href).pathname !== location.pathname) finish();
+    if (link && (link.pathname !== location.pathname || link.hash || link.classList.contains("brand"))) finish();
   }
 
   function animate(element: Element, frames: Keyframe[], options: KeyframeAnimationOptions) {
