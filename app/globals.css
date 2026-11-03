@@ -120,13 +120,15 @@ svg { width: 24px; height: 24px; stroke-width: 1.5; flex-shrink: 0; }
 
 /* Fullscreen opening, followed by the assembly of the whole page. */
 .entrance-layers { display: none; position: fixed; z-index: 20; inset: 0; overflow: hidden; pointer-events: none; }
-.entrance-base { position: absolute; inset: 0; }
+.entrance-base { position: absolute; inset: 0; background: var(--entrance-preview) 50% 65% / cover no-repeat; }
 .entrance-layer { position: absolute; inset: 0; overflow: hidden; transform: translate3d(0, 101%, 0); }
 .entrance-layer-image { width: 100%; height: 100%; position: relative; overflow: hidden; transform: translate3d(0, -101%, 0); }
 .entrance-layer-photo { position: absolute; inset: -12%; background-size: cover; background-position: 75% 38%; }
 .entrance-layer-realtor .entrance-layer-photo { inset: 0; background-position: 50% 50%; }
 .entrance-layer:last-child .entrance-layer-photo { inset: 0; background-position: 50% 65%; }
 @media (prefers-reduced-motion: no-preference) {
+  html:is([data-entrance="eligible"], [data-entrance="claimed"])::before { content: ""; position: fixed; z-index: 20; inset: 0; background: var(--entrance-preview) 50% 65% / cover no-repeat; pointer-events: none; }
+  html:is([data-entrance="eligible"], [data-entrance="claimed"]) .site-entrance > .page-canvas { visibility: hidden; }
   .site-entrance[data-entrance="running"] .entrance-layers { display: block; }
   .site-entrance:is([data-entrance="pending"], [data-entrance="running"]) .entrance-layer-photo { background-image: var(--entrance-photo); }
 }

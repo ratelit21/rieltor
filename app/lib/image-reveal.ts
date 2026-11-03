@@ -43,7 +43,6 @@ export function createPageReveal(layers: ImageLayer[], items: HTMLElement[], bas
       duration, ease: "expo.inOut", y: index => index ? "101%" : "-101%",
     }, "halfway")
     .fromTo(items, { y: () => 80 + Math.random() * 100, opacity: 0 }, {
-      immediateRender: false,
       duration: duration * 2, ease: "expo.out", y: 0, opacity: 1, stagger: { amount: .16 },
     }, "halfway");
   return timeline;

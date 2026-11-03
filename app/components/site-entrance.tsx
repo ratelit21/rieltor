@@ -23,18 +23,17 @@ const frames = [
 
 export function SiteEntrance({ children }: { children: ReactNode }) {
   const container = useRef<HTMLDivElement>(null);
-  const previousPath = useRef<string | null>(null);
+  const eligible = useRef<boolean | null>(null);
   const pathname = usePathname();
 
   useGSAP((_context, contextSafe) => {
     const root = container.current;
     if (!root || !contextSafe) return;
     const initialState = document.documentElement.dataset.entrance;
-    const firstDocument = previousPath.current === null && pathname === "/" && initialState === "eligible";
-    // React may repeat setup before the first asynchronous image decode completes.
-    const repeatedSetup = previousPath.current === pathname && initialState === "claimed";
-    previousPath.current = pathname;
-    if (!firstDocument && !repeatedSetup) {
+    // Keep eligibility through React's repeated setup, but never through navigation.
+    eligible.current ??= pathname === "/" && initialState === "eligible";
+    if (pathname !== "/") eligible.current = false;
+    if (!eligible.current) {
       document.documentElement.dataset.entrance = "rest";
       return;
     }
@@ -55,6 +54,7 @@ export function SiteEntrance({ children }: { children: ReactNode }) {
     function finish() {
       generation++;
       root!.dataset.entrance = "rest";
+      document.documentElement.dataset.entrance = "rest";
       timeline?.revert();
       timeline = undefined;
       detach();
@@ -63,8 +63,7 @@ export function SiteEntrance({ children }: { children: ReactNode }) {
 
     const play = contextSafe(() => {
       if (disposed) return;
-      finish();
-      if (motion.matches) return;
+      if (motion.matches) { finish(); return; }
       const current = ++generation;
       root.dataset.entrance = "pending";
       window.addEventListener("pointerdown", finish, { capture: true, passive: true });
@@ -93,6 +92,7 @@ export function SiteEntrance({ children }: { children: ReactNode }) {
         timeline.eventCallback("onComplete", finish);
         timeline.timeScale(window.matchMedia("(max-width: 700px)").matches ? 2 : 1.65);
         root.dataset.entrance = "running";
+        eligible.current = false;
         document.documentElement.dataset.entrance = "rest";
         timeline.play(0);
       });
