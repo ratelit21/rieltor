@@ -25,25 +25,133 @@ import gsap from "gsap";
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-type ImageLayer = { el: HTMLElement; image: HTMLElement };
+type EntranceEasing = { panels: string; exit: string; content: string };
 
-export function createPageReveal(layers: ImageLayer[], items: HTMLElement[], base: HTMLElement) {
-  const timeline = gsap.timeline({ paused: true });
-  const duration = 1;
-  const panelDelay = .15;
-  for (let index = 0; index < layers.length; index++) {
-    timeline.to([layers[index].el, layers[index].image], {
-      duration, ease: "power2.inOut", y: 0,
-    }, panelDelay * index);
+// Sample the original GSAP curves on the server; the browser needs no animation bundle.
+function nativeEasing(name: string) {
+  const ease = gsap.parseEase(name);
+  return `linear(${Array.from({ length: 129 }, (_, index) => Number(ease(index / 128).toFixed(6))).join(",")})`;
+}
+
+export function prepareHomeEntrance(homePath: string) {
+  const easing: EntranceEasing = {
+    panels: nativeEasing("power2.inOut"),
+    exit: nativeEasing("expo.inOut"),
+    content: nativeEasing("expo.out"),
+  };
+  return `(${runHomeEntrance.toString()})(${JSON.stringify(homePath)},${JSON.stringify(easing)});`;
+}
+
+// Self-contained so it can run in the document head, before React or fonts load.
+function runHomeEntrance(homePath: string, curves: EntranceEasing) {
+  const html = document.documentElement;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  if (location.pathname.replace(/\/$/, "") !== homePath.replace(/\/$/, "") || location.hash || motion.matches || navigation?.type === "back_forward" || !Element.prototype.animate) return;
+
+  html.dataset.entrance = "pending";
+  let scene: HTMLElement | null = null;
+  let observer: MutationObserver | undefined;
+  let preparing = false;
+  let finished = false;
+  const animations: Animation[] = [];
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    html.dataset.entrance = "rest";
+    observer?.disconnect();
+    animations.forEach(animation => animation.cancel());
+    motion.removeEventListener("change", finish);
+    window.removeEventListener("pagehide", finish);
+    window.removeEventListener("popstate", finish);
+    window.removeEventListener("keydown", onKey);
+    window.removeEventListener("load", onLoad);
+    document.removeEventListener("click", onNavigate, true);
   }
-  const last = layers[layers.length - 1];
-  timeline.addLabel("halfway", panelDelay * (layers.length - 1) + duration)
-    .set([...layers.slice(0, -1).map(layer => layer.el), base], { opacity: 0 }, "halfway")
-    .to([last.el, last.image], {
-      duration, ease: "expo.inOut", y: index => index ? "101%" : "-101%",
-    }, "halfway")
-    .fromTo(items, { y: () => 80 + Math.random() * 100, opacity: 0 }, {
-      duration: duration * 2, ease: "expo.out", y: 0, opacity: 1, stagger: { amount: .16 },
-    }, "halfway");
-  return timeline;
+  function onKey(event: KeyboardEvent) { if (event.key === "Escape") finish(); }
+  function onLoad() { if (!preparing) finish(); }
+  function onNavigate(event: MouseEvent) {
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
+    if (link && new URL(link.href, location.href).pathname !== location.pathname) finish();
+  }
+
+  function animate(element: Element, frames: Keyframe[], options: KeyframeAnimationOptions) {
+    const animation = element.animate(frames, options);
+    animations.push(animation);
+    return animation;
+  }
+
+  async function findScene() {
+    if (finished || preparing) return;
+    scene = document.querySelector<HTMLElement>("[data-home-entrance]");
+    const layers = Array.from(scene?.querySelectorAll<HTMLElement>(".entrance-layer") ?? []);
+    const base = scene?.querySelector<HTMLElement>(".entrance-base");
+    if (!scene?.querySelector(".site-footer") || !base || layers.length !== 3) return;
+    preparing = true;
+    observer?.disconnect();
+
+    try {
+      const style = getComputedStyle(scene);
+      await Promise.all(["--entrance-interior", "--entrance-realtor"].map(property => {
+        const image = new Image();
+        image.src = style.getPropertyValue(property).trim().slice(4, -1).trim().replace(/^["']|["']$/g, "");
+        return image.decode();
+      }));
+      if (finished || !scene.isConnected || motion.matches) { finish(); return; }
+      // The document timeline can still be zero before the first rendered frame.
+      // Start from a real frame timestamp so none of the opening passes are skipped.
+      const start = await new Promise<number>(resolve => requestAnimationFrame(resolve));
+      if (finished || !scene.isConnected || motion.matches) { finish(); return; }
+
+      const unit = 1000 / (matchMedia("(max-width: 700px)").matches ? 2 : 1.65);
+      const halfway = 1.3 * unit;
+      const supportsLinear = CSS.supports("animation-timing-function", curves.panels);
+      const panelsEase = supportsLinear ? curves.panels : "cubic-bezier(.65,0,.35,1)";
+      const exitEase = supportsLinear ? curves.exit : "cubic-bezier(.87,0,.13,1)";
+      const contentEase = supportsLinear ? curves.content : "cubic-bezier(.16,1,.3,1)";
+
+      layers.forEach((layer, index) => {
+        const image = layer.querySelector<HTMLElement>(".entrance-layer-image")!;
+        const options: KeyframeAnimationOptions = { duration: unit, delay: .15 * index * unit, easing: panelsEase, fill: "both" };
+        animate(layer, [{ transform: "translate3d(0,101%,0)" }, { transform: "translate3d(0,0,0)" }], options);
+        animate(image, [{ transform: "translate3d(0,-101%,0)" }, { transform: "translate3d(0,0,0)" }], options);
+      });
+
+      [...layers.slice(0, -1), base].forEach(element => {
+        animate(element, [{ opacity: 1 }, { opacity: 0 }], { delay: halfway, duration: 1, fill: "forwards" });
+      });
+      const last = layers[layers.length - 1];
+      const lastImage = last.querySelector<HTMLElement>(".entrance-layer-image")!;
+      const exitOptions: KeyframeAnimationOptions = { delay: halfway, duration: unit, easing: exitEase, fill: "forwards" };
+      animate(last, [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(0,-101%,0)" }], exitOptions);
+      animate(lastImage, [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(0,101%,0)" }], exitOptions);
+
+      const items = Array.from(scene.querySelectorAll<HTMLElement>([
+        ".site-header", ".hero > *", ".home-catalogue .section-heading", ".home-list .property-card",
+        ".about-panel", ".about-principles > article", ".faq-section > *", ".home-contact-panel", ".site-footer",
+      ].join(",")));
+      items.forEach((item, index) => {
+        animate(item, [
+          { opacity: 0, transform: `translate3d(0,${80 + Math.random() * 100}px,0)` },
+          { opacity: 1, transform: "translate3d(0,0,0)" },
+        ], { delay: halfway + .16 * unit * index / Math.max(1, items.length - 1), duration: 2 * unit, easing: contentEase, fill: "both" });
+      });
+
+      // One clock for all layers and items. Web Animations leave React's DOM attributes intact.
+      animations.forEach(animation => { animation.startTime = start; });
+      html.dataset.entrance = "running";
+      Promise.all(animations.map(animation => animation.finished)).then(finish, finish);
+    } catch { finish(); }
+  }
+
+  motion.addEventListener("change", finish);
+  window.addEventListener("pagehide", finish);
+  window.addEventListener("popstate", finish);
+  window.addEventListener("keydown", onKey);
+  window.addEventListener("load", onLoad, { once: true });
+  document.addEventListener("click", onNavigate, true);
+  observer = new MutationObserver(findScene);
+  observer.observe(document, { childList: true, subtree: true });
+  void findScene();
 }
