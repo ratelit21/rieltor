@@ -30,8 +30,15 @@ export function SiteEntrance({ children }: { children: ReactNode }) {
     const root = container.current;
     if (!root || !contextSafe) return;
     const initialState = document.documentElement.dataset.entrance;
-    const firstDocument = previousPath.current === null && initialState !== undefined;
+    const firstDocument = previousPath.current === null && pathname === "/" && initialState === "eligible";
+    // React may repeat setup before the first asynchronous image decode completes.
+    const repeatedSetup = previousPath.current === pathname && initialState === "claimed";
     previousPath.current = pathname;
+    if (!firstDocument && !repeatedSetup) {
+      document.documentElement.dataset.entrance = "rest";
+      return;
+    }
+    document.documentElement.dataset.entrance = "claimed";
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let disposed = false;
     let generation = 0;
@@ -77,6 +84,7 @@ export function SiteEntrance({ children }: { children: ReactNode }) {
       });
       const start = contextSafe(() => {
         if (disposed || generation !== current || root.dataset.entrance !== "pending") return;
+        if (document.documentElement.dataset.entrance !== "claimed") { finish(); return; }
         if (motion.matches) { finish(); return; }
         const layers = Array.from(root.querySelectorAll<HTMLElement>(".entrance-layer")).map(el => ({
           el, image: el.querySelector<HTMLElement>(".entrance-layer-image")!,
@@ -89,18 +97,17 @@ export function SiteEntrance({ children }: { children: ReactNode }) {
         timeline.eventCallback("onComplete", finish);
         timeline.timeScale(window.matchMedia("(max-width: 700px)").matches ? 2 : 1.65);
         root.dataset.entrance = "running";
+        document.documentElement.dataset.entrance = "rest";
         timeline.play(0);
       });
-      Promise.all([document.fonts.ready, ...photos]).then(start).catch(() => {
+      Promise.all(photos).then(start).catch(() => {
         if (!disposed && generation === current) finish();
       });
     });
 
-    function onPageShow(event: PageTransitionEvent) { if (event.persisted) play(); }
+    function onPageShow(event: PageTransitionEvent) { if (event.persisted) finish(); }
     window.addEventListener("pageshow", onPageShow);
-    // A late hydration must not cover content already shown by the initial fallback.
-    if (!firstDocument || initialState === "pending") play();
-    delete document.documentElement.dataset.entrance;
+    play();
     return () => {
       disposed = true;
       finish();

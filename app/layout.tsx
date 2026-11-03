@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { ContactProvider } from "./components/contact-provider";
 import { properties } from "./lib/properties";
+import { withBasePath } from "./lib/paths";
 import "./globals.css";
 
 const onest = localFont({ src: "../public/fonts/Onest-variable.ttf", variable: "--font-onest", display: "swap", weight: "100 900" });
@@ -12,10 +13,11 @@ export const metadata: Metadata = {
 };
 
 const prepareEntrance = `(() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const home = ${JSON.stringify(withBasePath("/"))};
+  if (location.pathname.replace(/\\/$/, "") !== home.replace(/\\/$/, "") || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches || performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
   const root = document.documentElement;
-  root.dataset.entrance = "pending";
-  setTimeout(() => { if (root.dataset.entrance === "pending") root.dataset.entrance = "rest"; }, 800);
+  root.dataset.entrance = "eligible";
+  setTimeout(() => { root.dataset.entrance = "rest"; }, 800);
 })();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
