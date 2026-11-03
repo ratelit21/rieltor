@@ -2,6 +2,9 @@ Floor-plan source drawings: Innerscene Drawing Library, CC0 (public domain).
 Retrieved 2026-11-02. Cropped and rasterized from the original DXF files;
 white background removed without changing the source floor layout.
 
+Russian on-page drawings use the same DXF vectors and dimensions. Room labels
+are localized in the website font; imported images and sunlight geometry stay unchanged.
+
 Studio, nominal 28 m2:
 https://www.innerscene.com/tools/library/drawings/micro-studio-apartment-28-m2-07fd120c
 

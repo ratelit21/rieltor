@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown, MessageCircle } from "lucide-react";
+import { ContactButton } from "./components/contact-link";
 import { PropertyCard } from "./components/property-card";
 import { properties } from "./lib/properties";
 import { withBasePath } from "./lib/paths";
@@ -54,4 +55,8 @@ export function HomeQuestions() {
       <div className="faq-list">{questions.map((item, index) => <details className="faq-item" key={item.title} open={index === 0 || undefined}><summary><h3>{item.title}</h3><ChevronDown aria-hidden="true" /></summary><p>{item.answer}</p></details>)}</div>
     </section>
   );
+}
+
+export function HomeContact() {
+  return <section className="home-section home-contact" aria-labelledby="home-contact-title"><div className="home-contact-panel"><div><h2 id="home-contact-title">Остались вопросы?</h2><p>Оставьте контакт — я свяжусь с вами.</p></div><ContactButton className="button">Связаться <MessageCircle aria-hidden="true" /></ContactButton></div></section>;
 }

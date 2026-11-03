@@ -25,8 +25,7 @@ export function ApartmentLight({ property }: { property: SelectedPlan }) {
   const disclosure = useRef<HTMLDetailsElement>(null);
   const layers = useRef<HTMLSpanElement>(null);
   const firstCanvas = useRef<HTMLCanvasElement>(null);
-  const secondCanvas = useRef<HTMLCanvasElement>(null);
-  const activeLayer = useRef(0);
+  const displayedPixels = useRef<Float32Array | null>(null);
   const painted = useRef(false);
   const storageKey = `sunlight:v2:${property.slug}:${property.planHash}:${model?.revision ?? "none"}`;
   const ready = selection?.key === storageKey;
@@ -80,7 +79,13 @@ export function ApartmentLight({ property }: { property: SelectedPlan }) {
 
   useEffect(() => {
     if (!playing || !canPlay || !expanded) return;
-    const timer = setInterval(() => setSelection(current => current?.key === storageKey ? { ...current, progress: Math.min(1, current.progress + .008) } : current), 180);
+    let previous = performance.now();
+    const timer = setInterval(() => {
+      const now = performance.now();
+      const delta = Math.min(now - previous, 300) / 45000;
+      previous = now;
+      setSelection(current => current?.key === storageKey ? { ...current, progress: Math.min(1, current.progress + delta) } : current);
+    }, 180);
     const stop = () => { if (document.hidden) { setPlaying(false); setPaused(true); } };
     document.addEventListener("visibilitychange", stop);
     return () => { clearInterval(timer); document.removeEventListener("visibilitychange", stop); };
@@ -92,25 +97,36 @@ export function ApartmentLight({ property }: { property: SelectedPlan }) {
 
   useEffect(() => {
     if (!expanded || !model || !floor || !ready) return;
-    const frame = requestAnimationFrame(() => {
-      const canvases = [firstCanvas.current, secondCanvas.current];
-      if (!sun) {
-        canvases.forEach(canvas => canvas?.getContext("2d")?.clearRect(0, 0, floor.width, floor.height));
-        if (layers.current) { layers.current.dataset.ready = "false"; layers.current.dataset.litPixels = "0"; }
-        painted.current = false;
-        return;
-      }
-      const next = painted.current ? 1 - activeLayer.current : 0;
-      const canvas = canvases[next];
+    let frame = requestAnimationFrame(() => {
+      const canvas = firstCanvas.current;
       const context = canvas?.getContext("2d");
       if (!canvas || !context) return;
+      if (!sun) {
+        context.clearRect(0, 0, floor.width, floor.height);
+        if (layers.current) { layers.current.dataset.ready = "false"; layers.current.dataset.litPixels = "0"; }
+        painted.current = false;
+        displayedPixels.current = null;
+        return;
+      }
       const start = performance.now();
       const field = renderLightField(model, floor, sun);
       const image = context.createImageData(field.width, field.height);
-      image.data.set(field.pixels);
-      context.putImageData(image, 0, 0);
-      canvases.forEach((element, index) => { if (element) element.style.opacity = index === next ? "1" : "0"; });
-      activeLayer.current = next;
+      const previous = painted.current && displayedPixels.current?.length === field.pixels.length ? displayedPixels.current.slice() : null;
+      const current = displayedPixels.current = new Float32Array(previous ?? field.pixels);
+      const duration = previous && !reduced ? 240 : 0;
+      const started = performance.now();
+      // Interpolate the pixels on one persistent layer, keeping opacity constant throughout.
+      const draw = (now: number) => {
+        const progress = duration ? Math.min(1, (now - started) / duration) : 1;
+        const blend = progress * progress * (3 - 2 * progress);
+        for (let i = 0; i < current.length; i++) {
+          current[i] = previous ? previous[i] + (field.pixels[i] - previous[i]) * blend : field.pixels[i];
+          image.data[i] = current[i];
+        }
+        context.putImageData(image, 0, 0);
+        if (progress < 1) frame = requestAnimationFrame(draw);
+      };
+      draw(started);
       painted.current = true;
       if (layers.current) {
         Object.assign(layers.current.dataset, {
@@ -120,7 +136,7 @@ export function ApartmentLight({ property }: { property: SelectedPlan }) {
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [expanded, model, floor, ready, sun, date, minutes, north]);
+  }, [expanded, model, floor, ready, sun, date, minutes, north, reduced]);
 
   function changeDate(value: string) {
     setPlaying(false); setPaused(false);
@@ -134,7 +150,7 @@ export function ApartmentLight({ property }: { property: SelectedPlan }) {
   }
   function togglePlayback() {
     if (playing) { setPlaying(false); setPaused(true); return; }
-    if (!paused || progress >= 1) setSelection(current => current ? { ...current, progress: 0 } : current);
+    if (progress >= 1) setSelection(current => current ? { ...current, progress: 0 } : current);
     setPaused(false); setPlaying(true);
   }
   function snapshot() {
@@ -144,11 +160,7 @@ export function ApartmentLight({ property }: { property: SelectedPlan }) {
     image.width = floor.width; image.height = floor.height;
     const context = image.getContext("2d");
     if (!context) return null;
-    [firstCanvas.current, secondCanvas.current].forEach(canvas => {
-      if (!canvas) return;
-      context.globalAlpha = Number(getComputedStyle(canvas).opacity);
-      context.drawImage(canvas, 0, 0);
-    });
+    if (firstCanvas.current) context.drawImage(firstCanvas.current, 0, 0);
     return image.toDataURL();
   }
   const status = !model ? "Для этой планировки показ света ещё не подготовлен. Сам план можно рассмотреть и увеличить."
@@ -171,7 +183,7 @@ export function ApartmentLight({ property }: { property: SelectedPlan }) {
           {model && <label className="light-orientation" htmlFor={`${id}-north`}>Север на плане<select id={`${id}-north`} aria-label="Север на плане" value={ready && selection.north !== null ? String(selection.north) : "model"} disabled={!ready} onChange={event => changeNorth(event.target.value)}><option value="model">По умолчанию</option><option value="0">Сверху</option><option value="180">Снизу</option><option value="90">Справа</option><option value="270">Слева</option></select></label>}
           <div className="light-map">
             <PlanViewer image={property.plan} title={property.title} width={property.planWidth} height={property.planHeight} large lighting={model && floor ? {
-              layer: <span ref={layers} className="light-layers" aria-hidden="true"><canvas ref={firstCanvas} width={floor.width} height={floor.height} /><canvas ref={secondCanvas} width={floor.width} height={floor.height} /></span>,
+              layer: <span ref={layers} className="light-layers" aria-hidden="true"><canvas ref={firstCanvas} width={floor.width} height={floor.height} /></span>,
               timeLabel: `${date} · ${time}`, snapshot,
             } : undefined} />
           </div>

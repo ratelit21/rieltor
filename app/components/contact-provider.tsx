@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { ContactForm, type ContactProperty } from "./contact-form";
 import { ContactCall } from "./contact-call";
+import { useDialogScrollLock } from "./use-dialog-scroll-lock";
 
 type ContactContextValue = { openContact: (slug?: string) => void; completeContact: () => void };
 const ContactContext = createContext<ContactContextValue | null>(null);
@@ -21,13 +22,12 @@ export function ContactProvider({ children, properties }: { children: ReactNode;
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
-  const scroll = useRef(0);
   const [active, setActive] = useState<{ slug?: string } | null>(null);
   const [notice, setNotice] = useState(false);
+  useDialogScrollLock(Boolean(active));
   const property = active?.slug ? properties.find(item => item.slug === active.slug) : null;
   const openContact = useCallback((slug?: string) => {
     trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    scroll.current = window.scrollY;
     setNotice(false);
     setActive({ slug: slug ?? currentProperty });
   }, [currentProperty]);
@@ -49,7 +49,6 @@ export function ContactProvider({ children, properties }: { children: ReactNode;
   function restorePage() {
     setActive(null);
     trigger.current?.focus({ preventScroll: true });
-    window.scrollTo({ top: scroll.current, behavior: "instant" });
   }
   return (
     <ContactContext.Provider value={value}>
@@ -58,7 +57,7 @@ export function ContactProvider({ children, properties }: { children: ReactNode;
         <div className="contact-dialog-surface"><div className="contact-dialog-top"><p className="eyebrow">Личный риелтор · Уфа</p><button className="icon-button" type="button" aria-label="Закрыть форму" onClick={() => dialog.current?.close()}><X aria-hidden="true" /></button></div>
           <h2 id="contact-dialog-title" ref={heading} tabIndex={-1}>Связаться с риелтором</h2>
           <ContactCall />
-          <p id="contact-dialog-description">Или оставьте контакт — я свяжусь с вами.</p>
+          <p id="contact-dialog-description">Или оставьте контакт</p>
           {active && <ContactForm key={active.slug ?? "general"} property={property} onComplete={completeContact} />}
         </div>
       </dialog>
