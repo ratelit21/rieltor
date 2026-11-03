@@ -43,7 +43,6 @@ export function SiteEntrance({ children }: { children: ReactNode }) {
     let disposed = false;
     let generation = 0;
     let timeline: gsap.core.Timeline | undefined;
-    let fallback: ReturnType<typeof setTimeout> | undefined;
 
     function detach() {
       window.removeEventListener("pointerdown", finish, true);
@@ -52,7 +51,6 @@ export function SiteEntrance({ children }: { children: ReactNode }) {
       window.removeEventListener("resize", finish);
       document.removeEventListener("visibilitychange", onVisibility);
       motion.removeEventListener("change", finish);
-      clearTimeout(fallback);
     }
     function finish() {
       generation++;
@@ -69,7 +67,6 @@ export function SiteEntrance({ children }: { children: ReactNode }) {
       if (motion.matches) return;
       const current = ++generation;
       root.dataset.entrance = "pending";
-      fallback = setTimeout(finish, 800);
       window.addEventListener("pointerdown", finish, { capture: true, passive: true });
       window.addEventListener("wheel", finish, { passive: true });
       window.addEventListener("keydown", finish);
@@ -92,7 +89,6 @@ export function SiteEntrance({ children }: { children: ReactNode }) {
         const base = root.querySelector<HTMLElement>(".entrance-base");
         const items = Array.from(root.querySelectorAll<HTMLElement>(itemSelector));
         if (!base || !layers.length || !items.length) { finish(); return; }
-        clearTimeout(fallback);
         timeline = createPageReveal(layers, items, base);
         timeline.eventCallback("onComplete", finish);
         timeline.timeScale(window.matchMedia("(max-width: 700px)").matches ? 2 : 1.65);
