@@ -11,7 +11,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+const prepareEntrance = `(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const root = document.documentElement;
+  root.dataset.entrance = "pending";
+  setTimeout(() => { if (root.dataset.entrance === "pending") root.dataset.entrance = "rest"; }, 800);
+})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const contactProperties = properties.map(({ slug, title, complex }) => ({ slug, title, complex }));
-  return <html lang="ru" className={onest.variable} data-scroll-behavior="smooth"><body><ContactProvider properties={contactProperties}>{children}</ContactProvider></body></html>;
+  return <html lang="ru" className={onest.variable} data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: prepareEntrance }} /></head><body><ContactProvider properties={contactProperties}>{children}</ContactProvider></body></html>;
 }
