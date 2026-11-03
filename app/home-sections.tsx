@@ -1,31 +1,57 @@
+import Image from "next/image";
 import Link from "next/link";
-import { withBasePath } from "./lib/paths";
-import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { PropertyCard } from "./components/property-card";
-import { districts } from "./lib/properties";
-import { articles } from "./lib/articles";
+import { properties } from "./lib/properties";
+import { withBasePath } from "./lib/paths";
 
 export function HomeCatalogue() {
-  return <section className="home-section home-catalogue" id="apartments"><div className="section-heading"><Link href="/kvartiry" className="underlined-link">Все квартиры <ArrowUpRight /></Link><h2>Квартиры, которые стоит сравнить</h2></div><form className="home-filters" action={withBasePath("/kvartiry/")}><label><span>Комнаты</span><select name="rooms" aria-label="Комнаты"><option value="">Любые</option><option value="0">Студия</option><option value="1">1 комната</option><option value="2">2 комнаты</option><option value="3">3 комнаты</option></select></label><label><span>Бюджет</span><select name="budget" aria-label="Бюджет"><option value="">Любой</option><option value="8000000">До 8 млн ₽</option><option value="10000000">До 10 млн ₽</option><option value="15000000">До 15 млн ₽</option></select></label><label><span>Район</span><select name="district" aria-label="Район"><option value="">Любой</option>{districts.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label><button className="button button-light" type="submit">Показать</button></form><PropertyCard eager /></section>;
+  return (
+    <section className="home-section home-catalogue" id="apartments" aria-labelledby="apartments-title">
+      <div className="section-heading">
+        <div><p className="eyebrow">Квартиры и планировки</p><h2 id="apartments-title">С чего начнём выбор</h2></div>
+        <Link href="/kvartiry" className="underlined-link">Весь каталог <ArrowUpRight aria-hidden="true" /></Link>
+      </div>
+      <div className="catalogue-list home-list">{properties.map((item, index) => <PropertyCard key={item.id} property={item} eager={index === 0} />)}</div>
+    </section>
+  );
 }
 
-export function HomeApproach() {
-  return <section className="home-section approach" id="approach"><div className="approach-intro"><h2>Помогаю увидеть<br />за метрами — ваш дом</h2><p>Выбирать квартиру проще, когда рядом есть человек, который понимает вашу задачу и помогает задавать правильные вопросы.</p><Link href="/podbor" className="underlined-link">Начнём с разговора <ArrowRight /></Link></div><div className="approach-points">{[{ title: "Сначала слушаю", text: "Разберёмся с вашим бюджетом, привычками и планами. Не нужно приходить с готовым решением." }, { title: "Помогаю сравнивать", text: "Посмотрим планировки и окружение дома. Отделим важное для вас от красивой презентации." }, { title: "Объясняю следующий шаг", text: "Зафиксируем вопросы по каждому варианту и обсудим, что ещё нужно уточнить для выбора." }].map((item, index) => <div key={item.title}><span>0{index + 1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></div>)}</div></section>;
+export function AboutRealtor() {
+  return (
+    <section className="home-section about-section" id="about" aria-labelledby="about-title">
+      <div className="about-panel">
+        <div className="about-copy">
+          <p className="eyebrow">Обо мне</p>
+          <h2 id="about-title">Выбирать дом хочется спокойно.<br />Я за такой подход.</h2>
+          <p className="about-lead">За каждой планировкой — ваша повседневная жизнь. Где пить кофе утром, работать в тишине, собираться всей семьёй.</p>
+          <p>Поэтому начнём с вас: что важно, к чему привыкли и что хочется изменить. А потом разберём квартиры — без спешки и непонятных терминов.</p>
+          <div className="about-signature"><span className="brand-name">Имя Риелтора</span><span>Ваш риелтор по новостройкам Уфы</span></div>
+        </div>
+        <figure className="about-photo"><Image src={withBasePath("/images/living-space.webp")} alt="Солнечный интерьер с мягким светом у окна" width={1600} height={2400} sizes="(max-width: 700px) 100vw, 45vw" /><figcaption>Пример пространства · не объект продажи</figcaption></figure>
+      </div>
+      <div className="about-principles" aria-label="Как я подхожу к выбору">
+        <article><span aria-hidden="true">01</span><div><h3>Сначала — услышать</h3><p>Обсудим ваш ритм жизни, бюджет и то, без чего будущий дом не представить.</p></div></article>
+        <article><span aria-hidden="true">02</span><div><h3>Потом — разобраться</h3><p>Сравним варианты на понятных примерах: комнаты, хранение, свет и расположение.</p></div></article>
+        <article><span aria-hidden="true">03</span><div><h3>Решение — за вами</h3><p>Объясню различия и помогу собрать вопросы, которые стоит уточнить до покупки.</p></div></article>
+      </div>
+    </section>
+  );
 }
 
-export function HomeJournal() {
-  return <section className="home-section"><div className="section-heading"><Link href="/zhurnal" className="underlined-link">Все записки <ArrowUpRight /></Link><h2>О выборе —<br />спокойно и по делу</h2></div><div className="article-cards">{articles.map(article => <Link key={article.slug} href={`/zhurnal/${article.slug}`} className="article-card"><h3>{article.title}</h3><p>{article.intro}</p><span className="article-read">Читать <ArrowRight /></span></Link>)}</div></section>;
-}
+const questions = [
+  { title: "Можно обратиться, если я ещё не знаю, какую квартиру хочу?", answer: "Да. Для первого разговора достаточно рассказать, что для вас важно: район, примерный бюджет или планы на переезд. Готовый список требований не нужен — разберёмся вместе." },
+  { title: "Обязательно заполнять анкету, чтобы связаться?", answer: "Нет. В шапке всегда есть «Связаться». Там можно оставить телефон или Telegram; вопрос добавляется по желанию. Достаточно одного контакта — остальное обсудим в разговоре." },
+  { title: "Как задать вопрос о конкретной квартире?", answer: "Нажмите «Спросить о квартире» в её карточке. Квартира уже будет указана в форме, поэтому не придётся заново объяснять, какой вариант вы смотрели." },
+  { title: "Что показывает «Свет на плане»?", answer: "Это разбор света именно в выбранной квартире: её планировка, время суток и направление солнца. Сейчас на сайте демонстрационные модели с условной ориентацией — они помогают понять принцип и не заменяют расчёт инсоляции." },
+  { title: "Что подготовить к первому разговору?", answer: "Примерный бюджет, удобные районы и несколько пожеланий к квартире. Если есть понравившиеся объявления — покажите их. Если пока нет ни одного варианта, это тоже хорошая точка для начала." },
+];
 
 export function HomeQuestions() {
-  return <section className="home-section faq-section"><div><h2>Можно прийти<br />с вопросами</h2><p>И без готового списка квартир.</p></div><div className="faq-list">{[
-    ["А если я ещё не знаю, какая квартира нужна?", "Это нормальная точка старта. Начнём с того, как вы живёте сейчас, что хотите изменить и какие условия для вас обязательны."],
-    ["Можно обсудить конкретную планировку?", "Да. Из карточки квартиры можно перейти к запросу: выбранный вариант сохранится в его контексте. В каталоге доступны три демонстрационных примера с разными планировками."],
-    ["Как понять, куда выходят окна?", "Расположение окон и окружение дома уточним по исходным материалам. Если сведений пока нет, это будет отмечено в карточке. Предположения не заменяют проверенные данные."],
-    ["Можно ли сейчас отправить заявку?", "Пока нет. Можно составить и сохранить запрос на подбор. Приём заявок появится после добавления реальных контактов и подключения сервиса."],
-  ].map(([question, answer]) => <details key={question}><summary>{question}<span className="faq-toggle" aria-hidden="true"><Plus /></span></summary><p>{answer}</p></details>)}</div></section>;
-}
-
-export function HomeInvitation() {
-  return <section className="home-invitation"><p className="eyebrow">Ваша квартира начинается с вашей задачи</p><h2>Разберёмся вместе?</h2><p>Соберём ориентиры, с которыми легче выбирать.</p><Link href="/podbor" className="button">Составить запрос <ArrowRight /></Link></section>;
+  return (
+    <section className="home-section faq-section" id="questions" aria-labelledby="questions-title">
+      <header className="faq-heading"><p className="eyebrow">Вопросы и ответы</p><h2 id="questions-title">Можно просто спросить.</h2><p>Не нужно заранее разбираться в недвижимости, чтобы начать выбирать свой дом.</p></header>
+      <div className="faq-list">{questions.map((item, index) => <details className="faq-item" key={item.title} open={index === 0 || undefined}><summary><h3>{item.title}</h3><ChevronDown aria-hidden="true" /></summary><p>{item.answer}</p></details>)}</div>
+    </section>
+  );
 }

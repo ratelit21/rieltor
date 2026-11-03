@@ -1,6 +1,9 @@
-import type { ReactNode } from "react";
-import Link from "next/link";
+"use client";
 
-export function ContactButton({ children, variant = "primary", href = "/podbor" }: { children: ReactNode; variant?: "primary" | "text"; href?: string }) {
-  return <Link className={variant === "text" ? "text-button" : "button"} href={href}>{children}</Link>;
+import type { ReactNode } from "react";
+import { useContact } from "./contact-provider";
+
+export function ContactButton({ children, className = "button", propertySlug, id }: { children: ReactNode; className?: string; propertySlug?: string; id?: string }) {
+  const { openContact } = useContact();
+  return <button type="button" id={id} className={className} onClick={() => openContact(propertySlug)}>{children}</button>;
 }

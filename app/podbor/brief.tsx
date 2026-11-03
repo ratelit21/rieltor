@@ -1,26 +1,21 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Copy, Download, Pencil } from "lucide-react";
-type SelectedProperty = { slug: string; title: string; rooms: number; complex: string };
+import { ArrowLeft } from "lucide-react";
+import { ContactForm, type ContactProperty } from "../components/contact-form";
+import { useContact } from "../components/contact-provider";
+import { ContactCall } from "../components/contact-call";
 
-const prioritiesList = ["Место для хранения", "Отдельное рабочее место", "Кухня для встреч", "Личная комната для каждого", "Удобные маршруты по району", "Тихая сторона дома"];
-const titles = ["С чего начнём?", "Наметим границы поиска", "Что делает дом вашим?", "Ваш запрос собран"];
-export function Brief({ selectedProperty, unknownProperty }: { selectedProperty: SelectedProperty | null; unknownProperty: boolean }) {
-  const propertyHref = selectedProperty ? `/kvartiry/${selectedProperty.slug}` : "/kvartiry";
-  const [step, setStep] = useState(0);
-  const [rooms, setRooms] = useState(selectedProperty ? selectedProperty.rooms === 0 ? "Студия" : selectedProperty.rooms === 1 ? "1 комната" : selectedProperty.rooms === 2 ? "2 комнаты" : "3 и более" : "");
-  const [budget, setBudget] = useState("");
-  const [district, setDistrict] = useState("Рассмотрю разные районы");
-  const [timing, setTiming] = useState("Пока присматриваюсь");
-  const [priorities, setPriorities] = useState<string[]>([]);
-  const [message, setMessage] = useState("");
-  const heading = useRef<HTMLHeadingElement>(null);
-  const go = (next: number) => { setStep(next); setMessage(""); requestAnimationFrame(() => { heading.current?.focus({ preventScroll: true }); heading.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" }); }); };
-  const summary = ["Запрос на подбор квартиры · Уфа", selectedProperty ? `Исходный пример: ${selectedProperty.title}, ЖК «${selectedProperty.complex}». Демонстрационный объект.` : "Подбор без выбранного объекта", `Комнаты: ${rooms}`, `Бюджет: ${budget}`, `Район: ${district}`, `Когда: ${timing}`, `Приоритеты: ${priorities.length ? priorities.join(", ") : "обсудим вместе"}`, "Демонстрационная версия. Запрос не отправлен и не сохранён на сервере."].join("\n");
-  async function copy() { try { await navigator.clipboard.writeText(summary); setMessage("Запрос скопирован. Вы сможете передать его риелтору после добавления контактов."); } catch { setMessage("Копирование недоступно. Скачайте запрос текстовым файлом."); } }
-  function download() { const url = URL.createObjectURL(new Blob(["\uFEFF" + summary], { type: "text/plain;charset=utf-8" })); const link = document.createElement("a"); link.href = url; link.download = "zapros-na-podbor.txt"; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); setMessage("Запрос подготовлен для скачивания. Он не отправлен риелтору."); }
-  function submit(event: FormEvent<HTMLFormElement>) { event.preventDefault(); go(Math.min(step + 1, 3)); }
-  return <div className="brief-layout"><aside className="brief-aside"><h1>Не просто квартира.<br />Ваше место.</h1><p>Несколько ориентиров помогут начать предметный разговор. Можно не знать всех ответов заранее.</p>{selectedProperty && <div className="selected-property"><span className="demo-label">Выбран демонстрационный объект</span><Link href={propertyHref}>{selectedProperty.title}<ArrowRight /></Link><span>ЖК «{selectedProperty.complex}»</span></div>}{unknownProperty && <p className="notice">Объект по ссылке не найден. Можно составить общий запрос или <Link href="/kvartiry">выбрать квартиру в каталоге</Link>.</p>}<div id="contacts" className="contact-note"><strong>Пока знакомимся с интерфейсом</strong><p>Реальные контакты ещё не добавлены. Эта форма помогает составить запрос: отправки и сохранения на сервере нет.</p></div></aside><section className="brief-panel" aria-label="Запрос на подбор"><ol className="brief-progress" aria-label="Этапы запроса">{["Квартира", "Ориентиры", "Приоритеты", "Итог"].map((title, index) => <li key={title} aria-current={index === step ? "step" : undefined} className={index < step ? "is-complete" : ""}><span>{index < step ? <Check /> : `0${index + 1}`}</span>{title}</li>)}</ol><h2 ref={heading} tabIndex={-1}>{titles[step]}</h2>{step < 3 ? <form onSubmit={submit} key={step}>{step === 0 && <fieldset><legend>Сколько комнат рассматриваете?</legend><div className="choice-grid">{["Студия", "1 комната", "2 комнаты", "3 и более", "Пока не определились"].map(value => <label className="choice" key={value}><input required type="radio" name="rooms" value={value} checked={rooms === value} onChange={() => setRooms(value)} /><span>{value}</span></label>)}</div></fieldset>}{step === 1 && <div className="brief-fields"><label>Комфортный бюджет<select aria-label="Комфортный бюджет" required value={budget} onChange={event => setBudget(event.target.value)}><option value="">Выберите ориентир</option>{["До 8 млн ₽", "8–10 млн ₽", "10–15 млн ₽", "От 15 млн ₽", "Пока хочу разобраться"].map(value => <option key={value}>{value}</option>)}</select></label><label>Предпочтения по району<select aria-label="Предпочтения по району" value={district} onChange={event => setDistrict(event.target.value)}>{["Рассмотрю разные районы", "Октябрьский", "Советский", "Кировский", "Демский", "Ленинский", "Калининский", "Орджоникидзевский"].map(value => <option key={value}>{value}</option>)}</select></label><label>Когда планируете выбирать?<select aria-label="Когда планируете выбирать" value={timing} onChange={event => setTiming(event.target.value)}>{["Пока присматриваюсь", "В ближайшие месяцы", "В течение года", "Срок ещё не определён"].map(value => <option key={value}>{value}</option>)}</select></label></div>}{step === 2 && <fieldset><legend>Отметьте то, что для вас важно</legend><p className="field-help">Можно выбрать несколько вариантов или обсудить это позже.</p><div className="priority-choices">{prioritiesList.map(value => <label className="choice" key={value}><input type="checkbox" checked={priorities.includes(value)} onChange={() => setPriorities(current => current.includes(value) ? current.filter(item => item !== value) : [...current, value])} /><span>{value}</span></label>)}</div></fieldset>}<div className="brief-buttons">{step > 0 && <button className="back-link" type="button" onClick={() => go(step - 1)}><ArrowLeft />Назад</button>}<button type="submit" className="button">{step === 2 ? "Собрать запрос" : "Дальше"}<ArrowRight /></button></div></form> : <div className="brief-result"><p>Проверьте ориентиры. Этот текст можно сохранить для будущего разговора.</p><dl className="summary-list"><div><dt>Комнаты</dt><dd>{rooms}</dd></div><div><dt>Бюджет</dt><dd>{budget}</dd></div><div><dt>Район</dt><dd>{district}</dd></div><div><dt>Срок</dt><dd>{timing}</dd></div><div><dt>Приоритеты</dt><dd>{priorities.length ? priorities.join(", ") : "Обсудим вместе"}</dd></div>{selectedProperty && <div><dt>Объект</dt><dd><Link href={propertyHref}>{selectedProperty.title} · демонстрация</Link></dd></div>}</dl><div className="button-row"><button className="button" onClick={copy}><Copy />Скопировать запрос</button><button className="button button-light" onClick={download}><Download />Скачать .txt</button></div><button className="back-link" onClick={() => go(0)}><Pencil />Изменить ответы</button><p className="notice">Запрос не отправлен. Приём заявок станет доступен после добавления контактов и подключения сервиса.</p></div>}<p className="brief-feedback" role="status">{message}</p></section></div>;
+export function Brief({ selectedProperty, unknownProperty }: { selectedProperty: ContactProperty | null; unknownProperty: boolean }) {
+  const { completeContact } = useContact();
+  return (
+    <div className="contact-page-content">
+      <header className="contact-heading"><p className="eyebrow">Личный риелтор · Уфа</p><h1>Связаться с риелтором</h1></header>
+      <ContactCall />
+      <p className="contact-page-intro">Или оставьте контакт — я свяжусь с вами.</p>
+      {unknownProperty && <p className="notice">Квартира по этой ссылке не найдена. Можно задать общий вопрос или <Link href="/kvartiry">выбрать другую</Link>.</p>}
+      <ContactForm property={selectedProperty} onComplete={completeContact} />
+      <Link className="back-link contact-back" href="/kvartiry"><ArrowLeft aria-hidden="true" />Посмотреть квартиры</Link>
+    </div>
+  );
 }

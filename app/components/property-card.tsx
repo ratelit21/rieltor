@@ -1,12 +1,20 @@
 import Link from "next/link";
-import { ArrowRight, Building2, CalendarDays, KeyRound, MessageSquareText, Sun } from "lucide-react";
-import { property as featured, formatPrice, formatArea, discussionPath, propertyPath } from "../lib/properties";
+import { ArrowRight, Building2, CalendarDays, Sun } from "lucide-react";
+import { property as featured, formatPrice, formatArea, propertyPath } from "../lib/properties";
 import type { Property } from "../lib/property-types";
+import { matchingLightModel } from "../lib/plan-light";
 import { PlanViewer } from "./plan-viewer";
+import { ContactButton } from "./contact-link";
 
 export function PropertyCard({ property = featured, headingLevel = 3, eager = false }: { property?: Property; headingLevel?: 2 | 3; eager?: boolean }) {
-  const propertyHref = propertyPath(property);
-  const discussionHref = discussionPath(property);
   const Title = headingLevel === 2 ? "h2" : "h3";
-  return <article className="property-card" data-property-slug={property.slug}><div className="property-card-copy"><p className="demo-label">Демонстрационный объект</p><p className="property-price">{formatPrice(property.price)}</p><Title><Link href={propertyHref}>{property.title}</Link></Title><p className="property-area">{property.area === null ? "Площадь уточняется по исходному плану" : formatArea(property.area)}</p><p className="property-complex">ЖК «{property.complex}»</p><p className="muted">{property.district} · Уфа</p><ul className="property-facts"><li><CalendarDays />{property.completion}</li><li><Building2 />{property.floor} этаж</li><li><KeyRound />{property.finish}</li></ul><p className="realtor-note"><MessageSquareText /><span>{property.comment}</span></p><div className="button-row"><Link className="button" href={discussionHref}>Обсудить квартиру <ArrowRight /></Link><Link className="underlined-link" href={propertyHref}>Открыть квартиру <ArrowRight /></Link></div></div><div className="property-card-plan"><PlanViewer image={property.plan} width={property.planWidth} height={property.planHeight} title={property.title} eager={eager} /><Link className="card-light-link" href={`${propertyHref}#light`}><Sun /><span>Как здесь будет падать свет<span>Разобрать ориентацию окон</span></span><ArrowRight /></Link></div><p className="card-disclaimer">Условная цена и параметры. Это не предложение о продаже.</p></article>;
+  const rooms = property.rooms === 0 ? "Студия" : `${property.rooms} ${property.rooms === 1 ? "комната" : "комнаты"}`;
+  return (
+    <article className="property-card" data-property-slug={property.slug}>
+      <div className="card-heading"><p className="eyebrow">Демонстрационный вариант</p><p className="property-price">{formatPrice(property.price)}</p><Title><Link href={propertyPath(property)}>{rooms}{property.area !== null && <> · {formatArea(property.area)}</>}</Link></Title><p className="property-location">{property.district} · Уфа</p></div>
+      <div className="property-card-plan"><PlanViewer image={property.plan} width={property.planWidth} height={property.planHeight} title={property.title} eager={eager} /></div>
+      <ul className="property-facts"><li><Building2 aria-hidden="true" />{property.floor} этаж</li><li><CalendarDays aria-hidden="true" />{property.completion}</li></ul>
+      <div className="card-actions"><ContactButton className="button button-light" propertySlug={property.slug}>Спросить о квартире <ArrowRight aria-hidden="true" /></ContactButton><div className="card-secondary-actions"><Link className="underlined-link" href={propertyPath(property)}>Подробнее <ArrowRight aria-hidden="true" /></Link>{matchingLightModel(property) && <Link className="underlined-link property-light-link" href={`${propertyPath(property)}#light`} aria-label={`Свет на плане: ${property.title}`}><Sun aria-hidden="true" />Свет на плане</Link>}</div></div>
+    </article>
+  );
 }
