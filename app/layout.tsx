@@ -17,7 +17,10 @@ const prepareEntrance = `(() => {
   if (location.pathname.replace(/\\/$/, "") !== home.replace(/\\/$/, "") || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches || performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
   const root = document.documentElement;
   root.dataset.entrance = "eligible";
-  setTimeout(() => { root.dataset.entrance = "rest"; }, 800);
+  const cancel = () => { root.dataset.entrance = "rest"; };
+  for (const event of ["pointerdown", "wheel", "keydown"]) {
+    window.addEventListener(event, cancel, { once: true, capture: true, passive: true });
+  }
 })();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
