@@ -20,17 +20,29 @@ export function useCatalogueEntrance(panel: RefObject<HTMLDetailsElement | null>
     const navigationType = navigation?.type;
     if (navigationType === "back_forward") return;
     try { if (navigationType !== "reload" && sessionStorage.getItem(key)) { seen = true; return; } } catch { /* Storage can be unavailable in private browsing. */ }
-    const mobileReload = mobile && navigation?.type === "reload"
+    const catalogueReload = navigation?.type === "reload"
       && new URL(navigation.name).pathname.replace(/\/$/, "") === location.pathname.replace(/\/$/, "");
-    if (mobileReload && !reloadReady) {
+    if (catalogueReload && !reloadReady) {
       let disposed = false;
       let frame = 0;
+      let lastY = NaN;
+      let lastHeight = NaN;
+      let stableFrames = 0;
+      const settlePosition = () => {
+        if (disposed) return;
+        if (document.documentElement.dataset.catalogueReload !== "pending") { setReloadReady(true); return; }
+        if (window.scrollY !== 0) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        const height = document.documentElement.scrollHeight;
+        stableFrames = window.scrollY === lastY && height === lastHeight ? stableFrames + 1 : 0;
+        lastY = window.scrollY;
+        lastHeight = height;
+        if (stableFrames >= 2) setReloadReady(true);
+        else frame = requestAnimationFrame(settlePosition);
+      };
       const settle = () => {
         void document.fonts.ready.then(() => {
           if (disposed) return;
-          frame = requestAnimationFrame(() => {
-            frame = requestAnimationFrame(() => { if (!disposed) setReloadReady(true); });
-          });
+          frame = requestAnimationFrame(settlePosition);
         });
       };
       if (document.readyState === "complete") settle();
@@ -41,7 +53,7 @@ export function useCatalogueEntrance(panel: RefObject<HTMLDetailsElement | null>
         window.removeEventListener("pageshow", settle);
       };
     }
-    if (mobileReload && document.documentElement.dataset.catalogueReload !== "pending") return;
+    if (catalogueReload && document.documentElement.dataset.catalogueReload !== "pending") return;
 
     const items = Array.from(root.querySelectorAll<HTMLElement>(".page-heading, .filter-panel, .results-caption, .catalogue-list > *, .empty-state"))
       .filter(item => {
@@ -68,7 +80,7 @@ export function useCatalogueEntrance(panel: RefObject<HTMLDetailsElement | null>
         item.style.transform = styles[index].transform;
       });
       delete root.dataset.catalogueEntrance;
-      if (mobileReload) delete document.documentElement.dataset.catalogueReload;
+      if (catalogueReload) delete document.documentElement.dataset.catalogueReload;
       motion.removeEventListener("change", finish);
       window.removeEventListener("pointerdown", finish, true);
       window.removeEventListener("wheel", finish, true);
@@ -80,7 +92,7 @@ export function useCatalogueEntrance(panel: RefObject<HTMLDetailsElement | null>
       seen = true;
       try { sessionStorage.setItem(key, "1"); } catch { /* The in-memory flag still prevents repeats. */ }
       root.dataset.catalogueEntrance = "running";
-      if (mobileReload) delete document.documentElement.dataset.catalogueReload;
+      if (catalogueReload) document.documentElement.dataset.catalogueReload = "running";
       animation.play();
       void animation.then(finish);
     };
