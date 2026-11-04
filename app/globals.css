@@ -86,6 +86,12 @@ svg { width: 24px; height: 24px; stroke-width: 1.5; flex-shrink: 0; }
 .site-header[data-ready="true"]::before { transition: opacity .2s; }
 .site-header[data-scrolled="true"]::before { opacity: 1; }
 .header-background { display: none; }
+@media (min-width: 701px) {
+  html[data-section-transition]::view-transition-group(root) { animation: none; }
+  html[data-section-transition]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+  html[data-section-transition]::view-transition-new(root) { animation: section-enter .22s ease both; mix-blend-mode: normal; }
+  @keyframes section-enter { from { opacity: 0; } to { opacity: 1; } }
+}
 .brand { display: flex; flex-direction: column; justify-content: center; min-height: 44px; width: fit-content; line-height: 1.2; flex-shrink: 0; }
 .brand-name { font-family: var(--font-display); font-size: 25px; font-weight: var(--weight-display); letter-spacing: -.045em; }
 .brand-caption { margin-top: 6px; font-size: var(--small-size); color: var(--muted); }
@@ -442,6 +448,7 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 700px) {
   :root { --page-gutter: max(20px, env(safe-area-inset-left), env(safe-area-inset-right)); --display-size: 34px; --heading-size: 27px; --hero-size: 36px; --header-offset: calc(112px + env(safe-area-inset-top)); --faq-question-size: 17px; }
   html { background: radial-gradient(ellipse 520px 800px at 30% 100px, var(--canvas-light), transparent 100%), var(--canvas); }
+  html[data-catalogue-reload="pending"] .catalogue-page { visibility: hidden; }
   body { background: transparent; }
   .site-header { top: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; padding: calc(10px + env(safe-area-inset-top)) var(--page-gutter) 6px; gap: 4px 8px; background: radial-gradient(ellipse 520px 800px at 30% 100px, var(--canvas-light), transparent 100%), var(--canvas); transform: translateZ(0); }
   .brand { grid-column: 1 / 4; grid-row: 1; }

@@ -16,7 +16,6 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [headerReady, setHeaderReady] = useState(false);
   function navigateToSection(event: { preventDefault: () => void }, href: string) {
-    if (!matchMedia("(max-width: 700px)").matches) return;
     if (href === "/kvartiry" && pathname === "/kvartiry") { cancelSectionNavigation(); return; }
     event.preventDefault();
     startSectionNavigation(href, () => router.push(href, { scroll: false }));

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SectionLink } from "./section-link";
 import { HomeLink } from "./home-link";
 
 export function SiteFooter({ variant = "standard" }: { variant?: "standard" | "minimal" }) {
@@ -6,7 +6,7 @@ export function SiteFooter({ variant = "standard" }: { variant?: "standard" | "m
   return (
     <footer className="site-footer">
       <HomeLink className="footer-brand">Имя Риелтора <span>· Уфа</span></HomeLink>
-      <nav aria-label="Навигация в подвале"><Link href="/kvartiry">Квартиры</Link></nav>
+      <nav aria-label="Навигация в подвале"><SectionLink href="/kvartiry">Квартиры</SectionLink></nav>
       <p>Демо-версия · Объекты и цены — примеры</p>
     </footer>
   );

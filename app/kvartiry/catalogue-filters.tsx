@@ -1,17 +1,20 @@
 "use client";
 
-import type { FormEvent, ReactNode } from "react";
+import { useRef, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, ChevronDown, SlidersHorizontal } from "lucide-react";
 import { withBasePath } from "../lib/paths";
+import { useCatalogueEntrance } from "./use-catalogue-entrance";
 
 type Entry = { id: string; rooms: number; price: number; districtSlug: string; card: ReactNode };
 type Props = { entries: Entry[]; districts: [string, string][] };
 type Query = { rooms?: string; budget?: string; district?: string };
 
-export function CatalogueContents({ entries, districts, query = {} }: Props & { query?: Query }) {
+export function CatalogueContents({ entries, districts, query = {}, entrance = false }: Props & { query?: Query; entrance?: boolean }) {
   const router = useRouter();
+  const panel = useRef<HTMLDetailsElement>(null);
+  useCatalogueEntrance(panel, entrance);
   const { rooms = "", budget = "", district = "" } = query;
   const matches = entries.filter(item => (!rooms || String(item.rooms) === rooms)
     && (!budget || Number.isFinite(Number(budget)) && item.price <= Number(budget))
@@ -28,7 +31,7 @@ export function CatalogueContents({ entries, districts, query = {} }: Props & { 
     router.push(params.size ? `/kvartiry?${params}` : "/kvartiry", { scroll: false });
   }
   return <>
-    <details className="filter-panel" open={filtered || undefined}>
+    <details ref={panel} className="filter-panel" open={filtered || undefined}>
       <summary><span><SlidersHorizontal aria-hidden="true" />Фильтры{filtered && <span className="filter-active">Выбраны параметры</span>}</span><ChevronDown aria-hidden="true" /></summary>
       <form key={`${rooms}-${budget}-${district}`} action={withBasePath("/kvartiry/")} method="get" onSubmit={applyFilters} className="catalogue-filters">
         <label>Комнаты<select aria-label="Комнаты" name="rooms" defaultValue={rooms}><option value="">Любые</option><option value="0">Студия</option><option value="1">1 комната</option><option value="2">2 комнаты</option><option value="3">3 комнаты</option></select></label>
@@ -45,5 +48,5 @@ export function CatalogueContents({ entries, districts, query = {} }: Props & { 
 
 export function CatalogueFilters(props: Props) {
   const params = useSearchParams();
-  return <CatalogueContents {...props} query={{ rooms: params.get("rooms") ?? "", budget: params.get("budget") ?? "", district: params.get("district") ?? "" }} />;
+  return <CatalogueContents {...props} entrance query={{ rooms: params.get("rooms") ?? "", budget: params.get("budget") ?? "", district: params.get("district") ?? "" }} />;
 }

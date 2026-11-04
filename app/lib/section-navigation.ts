@@ -8,6 +8,11 @@ type SectionNavigation = {
 let pending: SectionNavigation | undefined;
 let activeTransition: ViewTransition | undefined;
 
+export function sectionNavigationReady(waitForFinish = false) {
+  const milestone = waitForFinish ? activeTransition?.finished : activeTransition?.ready;
+  return milestone?.catch(() => {}) ?? Promise.resolve();
+}
+
 export function cancelSectionNavigation() {
   activeTransition?.skipTransition();
   activeTransition = undefined;
