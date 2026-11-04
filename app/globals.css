@@ -85,7 +85,7 @@ svg { width: 24px; height: 24px; stroke-width: 1.5; flex-shrink: 0; }
 .site-header::before { content: ""; position: absolute; z-index: -1; inset: 0 calc((100% - 100vw) / 2) -24px; background: linear-gradient(to bottom, var(--canvas-light) 0%, #f8dcc5 calc(100% - 24px), #f8dcc500 100%); opacity: 0; pointer-events: none; }
 .site-header[data-ready="true"]::before { transition: opacity .2s; }
 .site-header[data-scrolled="true"]::before { opacity: 1; }
-.header-background, .section-navigation-cover { display: none; }
+.header-background { display: none; }
 .brand { display: flex; flex-direction: column; justify-content: center; min-height: 44px; width: fit-content; line-height: 1.2; flex-shrink: 0; }
 .brand-name { font-family: var(--font-display); font-size: 25px; font-weight: var(--weight-display); letter-spacing: -.045em; }
 .brand-caption { margin-top: 6px; font-size: var(--small-size); color: var(--muted); }
@@ -443,7 +443,7 @@ body:has(dialog[open]) { overflow: hidden; }
   :root { --page-gutter: max(20px, env(safe-area-inset-left), env(safe-area-inset-right)); --display-size: 34px; --heading-size: 27px; --hero-size: 36px; --header-offset: calc(112px + env(safe-area-inset-top)); --faq-question-size: 17px; }
   html { background: radial-gradient(ellipse 520px 800px at 30% 100px, var(--canvas-light), transparent 100%), var(--canvas); }
   body { background: transparent; }
-  .site-header { top: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; padding: calc(10px + env(safe-area-inset-top)) var(--page-gutter) 6px; gap: 4px 8px; }
+  .site-header { top: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; padding: calc(10px + env(safe-area-inset-top)) var(--page-gutter) 6px; gap: 4px 8px; background: radial-gradient(ellipse 520px 800px at 30% 100px, var(--canvas-light), transparent 100%), var(--canvas); transform: translateZ(0); }
   .brand { grid-column: 1 / 4; grid-row: 1; }
   .brand-name { font-size: 21px; }
   .brand-caption { margin-top: 2px; }
@@ -454,12 +454,15 @@ body:has(dialog[open]) { overflow: hidden; }
   .site-nav > a:nth-child(3) { grid-column: 5 / 7; }
   .site-nav .nav-contact { grid-column: 4 / 7; grid-row: 1; justify-self: end; justify-content: center; min-height: 46px; padding: 10px 14px; gap: 10px; font-size: var(--control-size); }
   .site-header::before { display: none; }
-  .header-background, .section-navigation-cover { background: radial-gradient(ellipse 520px 800px at 30% 100px, var(--canvas-light), transparent 100%), var(--canvas); isolation: isolate; overflow: hidden; }
+  .header-background { background: radial-gradient(ellipse 520px 800px at 30% 100px, var(--canvas-light), transparent 100%), var(--canvas); isolation: isolate; overflow: hidden; }
   .header-background { display: block; position: absolute; z-index: -1; inset: 0 0 -24px; pointer-events: none; opacity: 1; mask-image: linear-gradient(#000 calc(100% - 24px), transparent); }
-  .section-navigation-cover { position: fixed; z-index: 9; inset: 0; }
-  html[data-section-navigation="pending"] .section-navigation-cover,
-  html[data-section-navigation] [data-home-entrance] .section-navigation-cover { display: block; }
-  .page-canvas { background: radial-gradient(ellipse 520px 800px at 30% 100px, var(--canvas-light), transparent 100%), var(--canvas); }
+  /* Safari extends the solid canvas into its status bar; blend the scenery into that same color. */
+  .header-background::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--canvas) calc(env(safe-area-inset-top) + 8px), transparent calc(env(safe-area-inset-top) + 72px)); }
+  html[data-section-transition]::view-transition-group(root) { animation: none; }
+  html[data-section-transition]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+  html[data-section-transition]::view-transition-new(root) { animation: section-enter .22s ease both; mix-blend-mode: normal; }
+  @keyframes section-enter { from { opacity: 0; } to { opacity: 1; } }
+  .page-canvas { overflow: visible; background: radial-gradient(ellipse 520px 800px at 30% 100px, var(--canvas-light), transparent 100%), var(--canvas); }
   .page-canvas > .page-scenery { mask-image: linear-gradient(#000 calc(100% - 72px), transparent); }
   .page-leaves-top { right: -70px; top: -60px; width: 280px; height: 190px; opacity: .55; mask-image: radial-gradient(ellipse at 65% 0%, #000 15%, transparent 67%); }
   .page-leaves-side, .page-leaves-bottom { --leaf-tile-height: 520px; }
