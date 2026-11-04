@@ -17,7 +17,6 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [{ media: "(max-width: 700px)", color: "#fff0dd" }],
 };
 
 const prepareEntrance = prepareHomeEntrance(withBasePath("/"));
