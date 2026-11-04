@@ -11,7 +11,7 @@ export function HomeCatalogue() {
     <section className="home-section home-catalogue" id="apartments" aria-labelledby="apartments-title">
       <div className="section-heading">
         <div><p className="eyebrow">Квартиры и планировки</p><h2 id="apartments-title">С чего начнём выбор</h2></div>
-        <Link href="/kvartiry" className="underlined-link">Весь каталог <ArrowUpRight aria-hidden="true" /></Link>
+        <Link href="/kvartiry" className="button">Весь каталог <ArrowUpRight aria-hidden="true" /></Link>
       </div>
       <div className="catalogue-list home-list">{properties.map((item, index) => <PropertyCard key={item.id} property={item} eager={index === 0} />)}</div>
     </section>
