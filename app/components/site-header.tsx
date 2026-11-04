@@ -10,7 +10,7 @@ import { SiteScenery } from "./site-scenery";
 import { cancelSectionNavigation, completeSectionNavigation, startSectionNavigation } from "../lib/section-navigation";
 
 export function SiteHeader() {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, "") || "/";
   const router = useRouter();
   const sentinel = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
