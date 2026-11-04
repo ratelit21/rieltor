@@ -87,6 +87,7 @@ svg { width: 24px; height: 24px; stroke-width: 1.5; flex-shrink: 0; }
 .site-header[data-scrolled="true"]::before { opacity: 1; }
 .header-background { display: none; }
 @media (min-width: 701px) {
+  html[data-section-transition] .site-header::before { transition: none; }
   html[data-section-transition]::view-transition-group(root) { animation: none; }
   html[data-section-transition]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
   html[data-section-transition]::view-transition-new(root) { animation: section-enter .22s ease both; mix-blend-mode: normal; }
