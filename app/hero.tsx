@@ -1,23 +1,29 @@
-import Image from "next/image";
-import { ArrowRight, MessageCircle } from "lucide-react";
 import { withBasePath } from "./lib/paths";
-import { ContactButton } from "./components/contact-link";
+import { HeroLightLive } from "./components/hero-light-live";
 
 export function Hero() {
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-copy">
-        <h1 id="hero-title">Помогу выбрать квартиру в новостройке Уфы</h1>
-        <p className="hero-lead">Сравним ЖК, планировки и условия покупки. Спокойно, понятно, вместе.</p>
-        <div className="hero-actions"><ContactButton className="button hero-contact">Связаться <MessageCircle aria-hidden="true" /></ContactButton><a className="button button-light hero-catalogue-link" href="#apartments">Смотреть квартиры <ArrowRight aria-hidden="true" /></a></div>
-      </div>
-      <figure className="hero-portrait">
-        <Image src={withBasePath("/images/facade-evening.webp")} alt="Фасад с балконами и растениями в тёплом вечернем свете" width={1320} height={953} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 45vw, 475px" loading="eager" fetchPriority="high" />
-        <figcaption>Архитектура · Копенгаген</figcaption>
-      </figure>
-      <div className="hero-introduction">
-        <p className="hero-person"><strong>Имя Риелтора</strong><span>Личный риелтор · Уфа</span></p>
-        <p>Разбираю варианты вместе с вами — от первого вопроса до выбора квартиры.</p>
+    <section className="hero hero-live-page" aria-labelledby="hero-title">
+      <div className="light-stage">
+        <div className="light-copy">
+          <p className="light-index">01　/　Квартиры и свет</p>
+          <h1 id="hero-title">Свет меняет<br />квартиру.</h1>
+          <p className="light-lead">Помогу выбрать новостройку в Уфе.</p>
+          <p className="light-sub">Сравним ЖК, планировки и условия.</p>
+          <a className="button light-cta" href="#apartments">Смотреть квартиры</a>
+        </div>
+        <HeroLightLive
+          posterUrl={withBasePath("/images/hero-light/live-poster-0800.webp")}
+          outlineUrl={withBasePath("/images/hero-light/live-outline.svg")}
+          modelUrl={withBasePath("/images/hero-light/live-model.json")}
+          furnitureUrl={withBasePath("/images/hero-light/live-furniture.bin")}
+          noticeUrl={withBasePath("/images/hero-light/THIRD_PARTY_NOTICES.txt")}
+        />
+        <p className="light-area">
+          <strong>55 м²</strong>
+          <span>2 комнаты · Демо-план<small>Не предложение о продаже</small></span>
+        </p>
+        <p className="light-note">Свет на демо-планировке 55 м². Ориентация и меблировка условные. Не расчёт инсоляции. <span className="hero-live-links"><a href={withBasePath("/kvartiry/primer-planirovki/#light")}>Свет на плане 2D</a></span></p>
       </div>
     </section>
   );

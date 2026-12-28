@@ -25,7 +25,7 @@ import gsap from "gsap";
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-type EntranceEasing = { panels: string; exit: string; content: string };
+type EntranceEasing = { panels: string; exit: string };
 
 // Sample the original GSAP curves on the server; the browser needs no animation bundle.
 function nativeEasing(name: string) {
@@ -37,7 +37,6 @@ export function prepareHomeEntrance(homePath: string) {
   const easing: EntranceEasing = {
     panels: nativeEasing("power2.inOut"),
     exit: nativeEasing("expo.inOut"),
-    content: nativeEasing("expo.out"),
   };
   return `(${runHomeEntrance.toString()})(${JSON.stringify(homePath)},${JSON.stringify(easing)});`;
 }
@@ -54,11 +53,14 @@ function runHomeEntrance(homePath: string, curves: EntranceEasing) {
   let observer: MutationObserver | undefined;
   let preparing = false;
   let finished = false;
+  let deadline = 0;
   const animations: Animation[] = [];
 
   function finish() {
     if (finished) return;
     finished = true;
+    clearTimeout(deadline);
+    if (html.dataset.entrance === "running") performance.mark("site-entrance-end");
     html.dataset.entrance = "rest";
     observer?.disconnect();
     animations.forEach(animation => animation.cancel());
@@ -68,8 +70,10 @@ function runHomeEntrance(homePath: string, curves: EntranceEasing) {
     window.removeEventListener("keydown", onKey);
     window.removeEventListener("load", onLoad);
     document.removeEventListener("click", onNavigate, true);
+    document.removeEventListener("pointerdown", finish, true);
+    document.removeEventListener("focusin", finish, true);
   }
-  function onKey(event: KeyboardEvent) { if (event.key === "Escape") finish(); }
+  function onKey(event: KeyboardEvent) { if (event.key === "Escape" || event.key === "Tab" || event.key === "Enter" || event.key === " ") finish(); }
   function onLoad() { if (!preparing) finish(); }
   function onNavigate(event: MouseEvent) {
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
@@ -87,7 +91,7 @@ function runHomeEntrance(homePath: string, curves: EntranceEasing) {
     scene = document.querySelector<HTMLElement>("[data-home-entrance]");
     const layers = Array.from(scene?.querySelectorAll<HTMLElement>(".entrance-layer") ?? []);
     const base = scene?.querySelector<HTMLElement>(".entrance-base");
-    if (!scene?.querySelector(".site-footer") || !base || layers.length !== 3) return;
+    if (!scene?.querySelector(".page-canvas") || !base || layers.length !== 3) return;
     preparing = true;
     observer?.disconnect();
 
@@ -103,13 +107,13 @@ function runHomeEntrance(homePath: string, curves: EntranceEasing) {
       // Start from a real frame timestamp so none of the opening passes are skipped.
       const start = await new Promise<number>(resolve => requestAnimationFrame(resolve));
       if (finished || !scene.isConnected || motion.matches) { finish(); return; }
+      clearTimeout(deadline);
 
-      const unit = 1000 / (matchMedia("(max-width: 700px)").matches ? 2 : 1.65);
+      const unit = matchMedia("(max-width: 700px)").matches ? 330 : 370;
       const halfway = 1.3 * unit;
       const supportsLinear = CSS.supports("animation-timing-function", curves.panels);
       const panelsEase = supportsLinear ? curves.panels : "cubic-bezier(.65,0,.35,1)";
       const exitEase = supportsLinear ? curves.exit : "cubic-bezier(.87,0,.13,1)";
-      const contentEase = supportsLinear ? curves.content : "cubic-bezier(.16,1,.3,1)";
 
       layers.forEach((layer, index) => {
         const image = layer.querySelector<HTMLElement>(".entrance-layer-image")!;
@@ -127,20 +131,13 @@ function runHomeEntrance(homePath: string, curves: EntranceEasing) {
       animate(last, [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(0,-101%,0)" }], exitOptions);
       animate(lastImage, [{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(0,101%,0)" }], exitOptions);
 
-      const items = Array.from(scene.querySelectorAll<HTMLElement>([
-        ".site-header", ".hero > *", ".home-catalogue .section-heading", ".home-list .property-card",
-        ".about-panel", ".about-principles > article", ".faq-section > *", ".home-contact-panel", ".site-footer",
-      ].join(",")));
-      items.forEach((item, index) => {
-        animate(item, [
-          { opacity: 0, transform: `translate3d(0,${80 + Math.random() * 100}px,0)` },
-          { opacity: 1, transform: "translate3d(0,0,0)" },
-        ], { delay: halfway + .16 * unit * index / Math.max(1, items.length - 1), duration: 2 * unit, easing: contentEase, fill: "both" });
-      });
+      // The visible panels supply the cinematic entrance. Never hide, translate
+      // or delay page content/CTA underneath; the real model loads independently.
 
       // One clock for all layers and items. Web Animations leave React's DOM attributes intact.
       animations.forEach(animation => { animation.startTime = start; });
       html.dataset.entrance = "running";
+      performance.mark("site-entrance-start");
       Promise.all(animations.map(animation => animation.finished)).then(finish, finish);
     } catch { finish(); }
   }
@@ -151,6 +148,10 @@ function runHomeEntrance(homePath: string, curves: EntranceEasing) {
   window.addEventListener("keydown", onKey);
   window.addEventListener("load", onLoad, { once: true });
   document.addEventListener("click", onNavigate, true);
+  document.addEventListener("pointerdown", finish, { capture: true, once: true });
+  document.addEventListener("focusin", finish, { capture: true, once: true });
+  // Late images never trigger a surprise after the page is already usable.
+  deadline = window.setTimeout(finish, 850);
   observer = new MutationObserver(findScene);
   observer.observe(document, { childList: true, subtree: true });
   void findScene();

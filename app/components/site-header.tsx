@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { MessageCircle } from "lucide-react";
 import { ContactButton } from "./contact-link";
 import { HomeLink } from "./home-link";
 import { SiteScenery } from "./site-scenery";
@@ -72,7 +71,7 @@ export function SiteHeader() {
         <Link href="/kvartiry" onNavigate={event => navigateToSection(event, "/kvartiry")} aria-current={pathname.startsWith("/kvartiry") ? "page" : undefined}>Квартиры</Link>
         {pathname === "/" ? <a href="#about" onClick={scrollToSection}>Обо мне</a> : <Link href="/#about" scroll={false} onNavigate={event => navigateToSection(event, "/#about")}>Обо мне</Link>}
         {pathname === "/" ? <a href="#questions" onClick={scrollToSection}>Вопросы</a> : <Link href="/#questions" scroll={false} onNavigate={event => navigateToSection(event, "/#questions")}>Вопросы</Link>}
-        <ContactButton className="nav-contact">Связаться <MessageCircle aria-hidden="true" /></ContactButton>
+        <ContactButton className="nav-contact">Связаться</ContactButton>
       </nav>
     </header></>
   );

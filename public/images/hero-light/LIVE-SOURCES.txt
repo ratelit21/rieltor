@@ -1,0 +1,68 @@
+Interactive 55 m² cutaway — source credits. No endorsement implied.
+Only the named models carry the archive licences below. Each part of live-furniture.bin
+is identified by name and index range in live-model.json. The five furniture models and two opening models were indexed,
+quantised and shaded using sampled vertex colours. Sofa rotated to face east-to-west TV at solid west wall, TV/console rotated and relocated
+away from doorway, coffee group translated, induction unit rotated and moved, bed1 translated 23.8 plan pixels west with its supporting pillows.
+Three degenerate bed1 vertex normals were averaged from neighbours.
+The two upholstered dining chairs, dining table and low bedroom chest of drawers are original procedural
+fittings. The source walls and solar solver are unchanged. Full visible window and door meshes use exact source aperture geometry; display frames/doors
+cast no shadows and optical shell is unchanged. No measured insolation claim.
+
+MEBLIROVKA — SOURCE CREDITS (only final imported assets)
+Illustrative furnishings for demo 55 m²; not the actual apartment fit-out.
+Official catalog: https://www.sweethome3d.com/free-3d-models/
+Current creator catalog license page https://resources.blogscopia.com/license-2/ may state CC BY 4.0; this rendering uses the exact archive licenses below. Preserve attribution when sharing derivatives.
+
+burlap_sofa — living-room upholstered sofa
+Creator: Scopia Visual Interfaces Systems, s.l. (https://www.scopia.es)
+Archive license: CC BY 3.0 Unported — https://creativecommons.org/licenses/by/3.0/
+Exact source: https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/burlap_sofa.zip
+ZIP SHA256: eda72cf1d8bff012478101a0565a8638a187a36a547fccb763a551b8bfc9e529; bytes 210435
+License file kept verbatim: models/burlap_sofa/LICENSE.TXT; SHA256 8bbae479b5db5284ff89b38934a5d868db7649a752c48c5adea5325ae86733b1
+Imported final 11920 triangles; original mesh uniformly scaled and placed in the illustrative layout, real-time lighting, texture RGB sampled from MTL. No missing texture references in the imported mesh.
+
+bed1 — bedroom bed, source textured upholstery color adapted to warm muted palette
+Creator: Scopia Visual Interfaces Systems, s.l. (https://www.scopia.es)
+Archive license: CC BY 3.0 (EN), CC BY 2.5 attribution (ES) — https://creativecommons.org/licenses/by/3.0/; Bed1 additionally Spanish BY2.5 attribution text: https://creativecommons.org/licenses/by/2.5/es/
+Exact source: https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/bed1.zip
+ZIP SHA256: 29a82a8e0bf806934ddfc4adadb1944eeaac31fd17f3c5a223ad39971fb3d3e3; bytes 178529
+License file kept verbatim: models/bed1/License.txt; SHA256 31d86d7f0a7a18f1bcde3790e7d7476b73baea038b22e8989a6f01cb222d0b27
+Imported final 6300 triangles; original mesh uniformly scaled and placed in the illustrative layout, real-time lighting, texture RGB sampled from MTL. Textile and wood color adapted to the warm-sage palette using actual texture luminance; illustrative pillows added as supporting geometry.
+
+bathroom_vanity — fitted bathroom basin and tap from licensed vanity, mirror omitted
+Creator: Scopia Visual Interfaces Systems, s.l. (https://www.scopia.es)
+Archive license: CC BY 3.0 Unported — https://creativecommons.org/licenses/by/3.0/
+Exact source: https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/bathroom_vanity.zip
+ZIP SHA256: 2806dbb62ebb18b856d985f736ec7ae4292245fc57620cbe6c00896edf429b7d; bytes 200844
+License file kept verbatim: models/bathroom_vanity/LICENSE.TXT; SHA256 8bbae479b5db5284ff89b38934a5d868db7649a752c48c5adea5325ae86733b1
+Imported final 15852 triangles; original mesh uniformly scaled and placed in the illustrative layout, real-time lighting, texture RGB sampled from MTL. Only sink, drain and tap original groups retained; mirror/cabinet omitted.
+
+induction-cooker-4-zones — induction cooktop on rotated west kitchen run
+Creator: Scopia Visual Interfaces Systems, s.l. (https://www.scopia.es); Space Mushrooms (https://www.sweethome3d.com/, info@sweethome3d.com)
+Archive license: CC BY 3.0 Unported — https://creativecommons.org/licenses/by/3.0/
+Exact source: https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/induction-cooker-4-zones.zip
+ZIP SHA256: 40136b7754dfb7e234b96a721fda53e8fe2256be36e2a7ff2611312bc65f7de5; bytes 32311
+License file kept verbatim: models/induction-cooker-4-zones/LICENSE.TXT; SHA256 865480c19ece773ab28cd0e131c337c1bc5e726d37a508439ffd9c9898a182c9
+Imported final 12 triangles; original mesh uniformly scaled and placed in the illustrative layout, real-time lighting, texture RGB sampled from MTL. No missing texture references in the imported mesh.
+
+japanese-toilet — toilet in original bathroom footprint
+Creator: Scopia Visual Interfaces Systems, s.l. (https://www.scopia.es); Space Mushrooms (https://www.sweethome3d.com/, info@sweethome3d.com)
+Archive license: CC BY 3.0 Unported — https://creativecommons.org/licenses/by/3.0/
+Exact source: https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/japanese-toilet.zip
+ZIP SHA256: 3ff94aab7ebee8c264e67a88c683d0a7bbe0ef5be48933d15bc144242d85fd4e; bytes 42341
+License file kept verbatim: models/japanese-toilet/LICENSE.TXT; SHA256 865480c19ece773ab28cd0e131c337c1bc5e726d37a508439ffd9c9898a182c9
+Imported final 3073 triangles; original mesh uniformly scaled and placed in the illustrative layout, real-time lighting, texture RGB sampled from MTL. No missing texture references in the imported mesh.
+
+
+Underlying original 55 m2 demonstration plan: Innerscene Drawing Library (CC0), https://www.innerscene.com/tools/library/drawings/one-bedroom-apartment-55-m2-3b0154c7 . See ../plans/SOURCES.txt for original drawing attribution.
+Authoring files: scripts/hero-light-assets/models/ in the project source; the public models/ subdirectories here provide the exact verbatim archive license notices.
+Additional cabinetry, counter, sink except induction cooktop, console/table, pillows, shower tray and vanity carcase are procedural illustrative geometry fitted to the original drawing.
+
+
+OPENINGS — Door — Space Mushrooms <info@sweethome3d.com> and Scopia Visual Interfaces Systems, s.l. (http://www.scopia.es). CC BY 3.0 Unported https://creativecommons.org/licenses/by/3.0/. Exact source: https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/door.zip; ZIP SHA256: a187d1f4aee33e4b47737fe0983ea634d89a1ed0e4e5d233b7d9b908fe385076; archive license: models/door/LICENSE.TXT; adapted scale to source sill/head/aperture, material palette/glass opacity, door orientation/hinged leaf and quantized visible noncasting geometry.
+
+Window 2x1 with sliders — Space Mushrooms <info@sweethome3d.com> and Scopia Visual Interfaces Systems, s.l. (http://www.scopia.es). CC BY 3.0 Unported https://creativecommons.org/licenses/by/3.0/. Exact source: https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/window_2x1_with_sliders.zip; ZIP SHA256: 9a0fba6c9d5968af8560bf763ea5e8edae1b7ac66058fc673b625d42504d1a88; archive license: models/window_2x1_with_sliders/LICENSE.TXT; adapted scale to source sill/head/aperture, material palette/glass opacity, door orientation/hinged leaf and quantized visible noncasting geometry.
+
+Three.js 0.187.0 MIT — THREE-LICENSE.txt. Onest — ../../fonts/OFL-Onest.txt.
+
+The live-model.json parts and openingParts point to THIRD_PARTY_NOTICES.txt. These archive licences apply only to the named model derivatives, not the whole website. The single actual live-poster-0800.webp is for loading or no-WebGL fallback only.
