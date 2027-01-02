@@ -1,0 +1,505 @@
+{
+  "source_plan": {
+    "url": "https://raw.githubusercontent.com/ratelit21/rieltor/f38405222ab5f7e37e905c6f71c7f367279dd372/public/images/hero-light/live-model.json",
+    "sha256": "6b121ca704cf75752d786151d05ce67652ae9669bfba4e7b4966340700ba5a33",
+    "purpose": "Exact complete four-room 55m2 original demonstration plan; visible authored sectional geometry and original dynamic optical shell/solver remain separate."
+  },
+  "licensed_assets": {
+    "sofa": {
+      "source": "https://download.blender.org/demo/cycles/flat-archiviz.blend",
+      "source_page": "https://www.blender.org/download/demo-files/",
+      "source_sha256": "0027fcbd73411cce7f49b3d86c22c03d18980e22641083da9d8ba82d9fc94e25",
+      "author": "Flavio Della Tommasa (malapixel.com)",
+      "license": "CC BY (source labels this license without version)",
+      "license_reference": "https://creativecommons.org/licenses/by/",
+      "attribution": "Flavio Della Tommasa, Italian Flat (CC BY); geometry adapted/decimated, materials newly authored; no source textures or donor layout used.",
+      "source_meshes": [
+        "Sofa",
+        "Sofa.001",
+        "Sofa.002",
+        "Sofa.003",
+        "Sofa.004",
+        "Sofa.005",
+        "Pillows"
+      ],
+      "bounds_before_blender_z_up_m": {
+        "min": [
+          -0.6604143977165222,
+          -1.3230587244033813,
+          0.0
+        ],
+        "max": [
+          0.6604146957397461,
+          1.3230583667755127,
+          0.747705340385437
+        ],
+        "size": [
+          1.3208290934562683,
+          2.646117091178894,
+          0.747705340385437
+        ]
+      },
+      "bounds_after_raw_decimation": {
+        "min": [
+          -0.6605252623558044,
+          -1.3229997158050537,
+          -8.505582809448242e-05
+        ],
+        "max": [
+          0.6605257987976074,
+          1.3229429721832275,
+          0.7475898265838623
+        ],
+        "size": [
+          1.3210510611534119,
+          2.6459426879882812,
+          0.7476748824119568
+        ]
+      },
+      "bounds_final_blender_z_up_m": {
+        "min": [
+          -0.6604143977165222,
+          -1.3230587244033813,
+          0.0
+        ],
+        "max": [
+          0.6604146957397461,
+          1.3230583667755127,
+          0.747705340385437
+        ],
+        "size": [
+          1.3208290934562683,
+          2.646117091178894,
+          0.747705340385437
+        ]
+      },
+      "front_axis_gltf": "+X",
+      "triangle_counts": [
+        {
+          "object": "Sofa",
+          "before": 17508,
+          "after": 3300,
+          "uv_layers": [
+            "UVChannel_1"
+          ]
+        },
+        {
+          "object": "Sofa.001",
+          "before": 24592,
+          "after": 4200,
+          "uv_layers": [
+            "UVChannel_1"
+          ]
+        },
+        {
+          "object": "Sofa.002",
+          "before": 19806,
+          "after": 3600,
+          "uv_layers": [
+            "UVChannel_1"
+          ]
+        },
+        {
+          "object": "Sofa.003",
+          "before": 23936,
+          "after": 4300,
+          "uv_layers": [
+            "UVChannel_1"
+          ]
+        },
+        {
+          "object": "Sofa.004",
+          "before": 22666,
+          "after": 4200,
+          "uv_layers": [
+            "UVChannel_1"
+          ]
+        },
+        {
+          "object": "Sofa.005",
+          "before": 23598,
+          "after": 4200,
+          "uv_layers": [
+            "UVChannel_1"
+          ]
+        },
+        {
+          "object": "Pillows",
+          "before": 180290,
+          "after": 24600,
+          "uv_layers": [
+            "UVChannel_1"
+          ]
+        }
+      ],
+      "triangle_total_before": 312396,
+      "triangle_total_after": 48400,
+      "glb_size_bytes": 1529268,
+      "glb_sha256": "7a7ee34f18be4740236a94c78817dbd88cac70b4200d3c7c52c257b8b716b2b2",
+      "gltf_images": 0,
+      "gltf_materials": [
+        "new plain terracotta",
+        "new plain linen",
+        "new plain russet",
+        "new plain ivory"
+      ],
+      "extensionsUsed": [
+        "KHR_materials_sheen"
+      ],
+      "gltf_nodes": 7
+    },
+    "polyhaven": {
+      "herringbone_parquet": {
+        "license": "CC0",
+        "license_url": "https://polyhaven.com/en/license",
+        "source": "https://polyhaven.com/a/herringbone_parquet",
+        "maps": [
+          {
+            "role": "diff",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/herringbone_parquet/herringbone_parquet_diff_1k.jpg",
+            "filename": "herringbone_parquet_diff_1k.jpg",
+            "sha256": "d6c66492a6c4cfd4e8ed18c9cdd4e0303f3de4e04613d2adca8bc2b8f2dd2350",
+            "md5": "dae9d3dd6d8a2c2e387da22fd8228265",
+            "bytes": 829046
+          },
+          {
+            "role": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/herringbone_parquet/herringbone_parquet_nor_gl_1k.jpg",
+            "filename": "herringbone_parquet_nor_gl_1k.jpg",
+            "sha256": "af6a822100fd6369bb75e43bb764f4a71ca41f521538ac796e92e681e3ad38f5",
+            "md5": "c0a64eb61ea44add715c6fe29b958adf",
+            "bytes": 373438
+          },
+          {
+            "role": "arm",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/herringbone_parquet/herringbone_parquet_arm_1k.jpg",
+            "filename": "herringbone_parquet_arm_1k.jpg",
+            "sha256": "64ded181ebe84df02998929e95b5a9a4b613f268a5355f7ef56cd91da879b207",
+            "md5": "0c5a18f599282509ae37e2f0bcc4e492",
+            "bytes": 554910
+          }
+        ]
+      },
+      "beige_wall_001": {
+        "license": "CC0",
+        "license_url": "https://polyhaven.com/en/license",
+        "source": "https://polyhaven.com/a/beige_wall_001",
+        "maps": [
+          {
+            "role": "diff",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_diff_1k.jpg",
+            "filename": "beige_wall_001_diff_1k.jpg",
+            "sha256": "72104704d0b9bd3713c5f6238971252b63eccf6e61263059c674caa8f3d0fa6d",
+            "md5": "a99610d7d72ec6fb20ae991ad69b3eb7",
+            "bytes": 33074
+          },
+          {
+            "role": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_nor_gl_1k.jpg",
+            "filename": "beige_wall_001_nor_gl_1k.jpg",
+            "sha256": "cec747be50f91da0693986080b6f59ef868d53cb2ab7d577982165ece63ed75e",
+            "md5": "2f5fc5b63c425b359089468f4d719ef5",
+            "bytes": 153434
+          },
+          {
+            "role": "arm",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_arm_1k.jpg",
+            "filename": "beige_wall_001_arm_1k.jpg",
+            "sha256": "2382c7cccde8baedb61830a3c61264c5567aca4fbf825425fcc0544d40323f3d",
+            "md5": "665a2f0a2669e423ecdab3719a396739",
+            "bytes": 87358
+          }
+        ]
+      },
+      "velour_velvet": {
+        "license": "CC0",
+        "license_url": "https://polyhaven.com/en/license",
+        "source": "https://polyhaven.com/a/velour_velvet",
+        "maps": [
+          {
+            "role": "diff",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_diff_1k.jpg",
+            "filename": "velour_velvet_diff_1k.jpg",
+            "sha256": "e6e92d808b3456deb892ff17905f3b44717fcfbcbce9fcf03ad7abcabda799df",
+            "md5": "fa3a7ef3606bf7591b8f8577992e7228",
+            "bytes": 735556
+          },
+          {
+            "role": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_nor_gl_1k.jpg",
+            "filename": "velour_velvet_nor_gl_1k.jpg",
+            "sha256": "046c92c48c1cb36656d394addf21dea9582f563479b73f2c0b16f356128e872b",
+            "md5": "41009a399cb4d45e44636a515cd4c8c8",
+            "bytes": 695985
+          },
+          {
+            "role": "arm",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_arm_1k.jpg",
+            "filename": "velour_velvet_arm_1k.jpg",
+            "sha256": "8eea2c8f1ed6c06cf2844da257e18b7637c4b7e14bcc0b3ffcbaddd4d23c7ab1",
+            "md5": "e166716e35d4a35cf9582dba66629e8c",
+            "bytes": 1128961
+          }
+        ]
+      },
+      "cotton_jersey": {
+        "license": "CC0",
+        "license_url": "https://polyhaven.com/en/license",
+        "source": "https://polyhaven.com/a/cotton_jersey",
+        "maps": [
+          {
+            "role": "diff",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cotton_jersey/cotton_jersey_diff_1k.jpg",
+            "filename": "cotton_jersey_diff_1k.jpg",
+            "sha256": "0f1b790e4087223275aaa6fdffdd46a556a26d2af72cd811acf72ba9c21ec1f6",
+            "md5": "d2f4493fdd48634b50d40f810ce9deb7",
+            "bytes": 581360
+          },
+          {
+            "role": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cotton_jersey/cotton_jersey_nor_gl_1k.jpg",
+            "filename": "cotton_jersey_nor_gl_1k.jpg",
+            "sha256": "9b79709806511b62567fb007ff61009c3b194bb0d0821fbaee3faf1b2bff0318",
+            "md5": "2dcc9dda3b726477f607c808e52f1833",
+            "bytes": 678670
+          },
+          {
+            "role": "arm",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cotton_jersey/cotton_jersey_arm_1k.jpg",
+            "filename": "cotton_jersey_arm_1k.jpg",
+            "sha256": "c3d38c2d862df80f0133f895bb7142978f097d69b4507374d5a8eafd6e088d71",
+            "md5": "f568748c335892e00b767565a3d5b6ae",
+            "bytes": 976674
+          }
+        ]
+      },
+      "walnut_veneer": {
+        "license": "CC0",
+        "license_url": "https://polyhaven.com/en/license",
+        "source": "https://polyhaven.com/a/walnut_veneer",
+        "maps": [
+          {
+            "role": "diff",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/walnut_veneer/walnut_veneer_diff_1k.jpg",
+            "filename": "walnut_veneer_diff_1k.jpg",
+            "sha256": "d8c971e403b185b5c350d1e6fa75c3e7fcc36130781c7686263f6bcd23ac4db1",
+            "md5": "70e160b3d44d414728a2fb4194fde2a6",
+            "bytes": 496596
+          },
+          {
+            "role": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/walnut_veneer/walnut_veneer_nor_gl_1k.jpg",
+            "filename": "walnut_veneer_nor_gl_1k.jpg",
+            "sha256": "de823c2e9942ea77caeddab08add49688a9792b79aac496640fecaee9fbcb5c4",
+            "md5": "fc0df784c71c1cff9d80d4a6de0b2ab4",
+            "bytes": 442897
+          },
+          {
+            "role": "arm",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/walnut_veneer/walnut_veneer_arm_1k.jpg",
+            "filename": "walnut_veneer_arm_1k.jpg",
+            "sha256": "a1b6b1e6ab8ae8021229f0b1c60a8946e1bbd189537046dff55072971213ce88",
+            "md5": "7db3474a1d0d1ed15e0cc349541ac1e3",
+            "bytes": 641173
+          }
+        ]
+      },
+      "marble_01": {
+        "license": "CC0",
+        "license_url": "https://polyhaven.com/en/license",
+        "source": "https://polyhaven.com/a/marble_01",
+        "maps": [
+          {
+            "role": "diff",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_diff_1k.jpg",
+            "filename": "marble_01_diff_1k.jpg",
+            "sha256": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+            "md5": "04325ced5018eb8a2e598a4ef69cb176",
+            "bytes": 305029
+          },
+          {
+            "role": "nor_gl",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_nor_gl_1k.jpg",
+            "filename": "marble_01_nor_gl_1k.jpg",
+            "sha256": "77c2a9b549a6a408659f8197be91945aeb0abc33e697f1dd2ce24ee8dc7c2bc0",
+            "md5": "fa073d722cde733c1bd6cc6e8897c8e3",
+            "bytes": 110230
+          },
+          {
+            "role": "arm",
+            "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_arm_1k.jpg",
+            "filename": "marble_01_arm_1k.jpg",
+            "sha256": "84b1516c27b4393230e77e0aa525186b4a8a415169661a4385f02dcb10c14104",
+            "md5": "51017a4e4f320c3b58763c66727d89c1",
+            "bytes": 54740
+          }
+        ]
+      }
+    },
+    "derived_fabric": [
+      {
+        "source": "velour_velvet_diff_1k.jpg",
+        "derived": "velvet-terracotta.jpg",
+        "transform": "HSV hue delta, saturation multiplier, value multiplier",
+        "hue_delta_255": 26,
+        "saturation": 1.02,
+        "value": 0.82,
+        "sha256": "1705404ffe689e52cee684f41cf4892c1d397b3a1a28e231c1da33ed96fdf62b"
+      },
+      {
+        "source": "velour_velvet_diff_1k.jpg",
+        "derived": "velvet-russet.jpg",
+        "transform": "HSV hue delta, saturation multiplier, value multiplier",
+        "hue_delta_255": 23,
+        "saturation": 0.92,
+        "value": 0.62,
+        "sha256": "25b9187cd53d70d10b9f3acc25d1cbec50ebcc19dbb2896c057b74b1a6e3fed7"
+      },
+      {
+        "source": "cotton_jersey_diff_1k.jpg",
+        "derived": "cotton-cream.jpg",
+        "transform": "HSV hue delta, saturation multiplier, value multiplier",
+        "hue_delta_255": 1,
+        "saturation": 0.67,
+        "value": 1.18,
+        "sha256": "c0c9061e9f865bd64ea1d5018a086be187af1c0924a25af3c0738ec36577463c"
+      },
+      {
+        "source": "cotton_jersey_diff_1k.jpg",
+        "derived": "cotton-rug.jpg",
+        "transform": "HSV hue delta, saturation multiplier, value multiplier",
+        "hue_delta_255": 1,
+        "saturation": 0.52,
+        "value": 1.07,
+        "sha256": "6aa45d33e8d6a75ecc386eef91f7210a9f95e2c2d84d55a8b0b7861329b11e1c"
+      }
+    ],
+    "plant": {
+      "license": "CC0",
+      "license_url": "https://polyhaven.com/en/license",
+      "source": "https://polyhaven.com/a/potted_plant_02",
+      "records": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_02/potted_plant_02_1k.gltf",
+          "filename": "potted_plant_02_1k.gltf",
+          "bytes": 6653,
+          "md5": "9999d7e6c51018a85551840e1bdae656",
+          "sha256": "c533dcce0d1aa4379eb7db04601a04983f8df2422b28578de922655a416e64a9"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_leaves_diff_1k.jpg",
+          "filename": "textures/potted_plant_02_leaves_diff_1k.jpg",
+          "bytes": 167700,
+          "md5": "e8a026bd7bfa6497729d855c59da03ce",
+          "sha256": "3643dce6e6c0a9f40129bd837ec1a11802e8f43ea43cb29e58219d82e0ac632b"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_02/potted_plant_02.bin",
+          "filename": "potted_plant_02.bin",
+          "bytes": 1852244,
+          "md5": "cdbd4619b2596c9c469ad34676085fa8",
+          "sha256": "9c9812482c78a59789ed32fa842b4cbd9365e09c900c31ebb998e5efe627fe97"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_pot_rough_1k.jpg",
+          "filename": "textures/potted_plant_02_pot_rough_1k.jpg",
+          "bytes": 114886,
+          "md5": "68ed80fa32791fb0e81df61a75de40b4",
+          "sha256": "4e92ad8ee0f098050785d9a025e2c5a7d55bc7a7f7e1916cc7627fc7824a938f"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_leaves_rough_1k.jpg",
+          "filename": "textures/potted_plant_02_leaves_rough_1k.jpg",
+          "bytes": 102396,
+          "md5": "ba934a78cc6496d934c014eb8a33af37",
+          "sha256": "ac8959f70c0e91e77f3cd6fd3f73578b8aed64ac6c33fc34ac027a4e88276960"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_pot_diff_1k.jpg",
+          "filename": "textures/potted_plant_02_pot_diff_1k.jpg",
+          "bytes": 155244,
+          "md5": "97e149c93eb0d962e491d4c82d3ce477",
+          "sha256": "684949bf24821d7e951d46915366b5a388d2e4ccaaa9d5284e718c83604705e9"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_leaves_nor_gl_1k.jpg",
+          "filename": "textures/potted_plant_02_leaves_nor_gl_1k.jpg",
+          "bytes": 127232,
+          "md5": "2420d5c0ab87426f5318a5e91d1ea3bb",
+          "sha256": "e0fe090ff7a511729c9bbe59df7288b400430fdab178529443dec75e0f06007d"
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_pot_nor_gl_1k.jpg",
+          "filename": "textures/potted_plant_02_pot_nor_gl_1k.jpg",
+          "bytes": 108343,
+          "md5": "fbb44ccc1c6564b2837b79a11ed45d58",
+          "sha256": "981a68721c8b7b9ac26b96d0210334599d5e8f529362f505082c071a0a58e86c"
+        }
+      ]
+    },
+    "stone": {
+      "slug": "marble_01",
+      "name": "Honed cream marble (single tile interior, adapted)",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/marble_01",
+      "author": "Rob Tuytel",
+      "tile_m": 0.638671875,
+      "maps": [
+        {
+          "role": "diff",
+          "source": "marble_01_diff_1k.jpg",
+          "derived": "marble-honed-diff.png",
+          "crop_source_pixels": [
+            85,
+            229,
+            303,
+            447
+          ],
+          "output_size": [
+            436,
+            436
+          ],
+          "adaptation": "mirror actual single-tile interior to make grout-free seamless surface; mirrored tangent normals X/Y inverted; ARM roughness honed to 0.47+0.10*source, metal=0",
+          "sha256": "29e9098b459e036c93504fb055a4a0274df2a1fdb4355154b712332fdbf47bb8"
+        },
+        {
+          "role": "nor_gl",
+          "source": "marble_01_nor_gl_1k.jpg",
+          "derived": "marble-honed-nor_gl.png",
+          "crop_source_pixels": [
+            85,
+            229,
+            303,
+            447
+          ],
+          "output_size": [
+            436,
+            436
+          ],
+          "adaptation": "mirror actual single-tile interior to make grout-free seamless surface; mirrored tangent normals X/Y inverted; ARM roughness honed to 0.47+0.10*source, metal=0",
+          "sha256": "1d97c8b27f0eb4ec92a7411bdadc3b423cd4585fe80f26ecd35482ba6d716c1e"
+        },
+        {
+          "role": "arm",
+          "source": "marble_01_arm_1k.jpg",
+          "derived": "marble-honed-arm.png",
+          "crop_source_pixels": [
+            85,
+            229,
+            303,
+            447
+          ],
+          "output_size": [
+            436,
+            436
+          ],
+          "adaptation": "mirror actual single-tile interior to make grout-free seamless surface; mirrored tangent normals X/Y inverted; ARM roughness honed to 0.47+0.10*source, metal=0",
+          "sha256": "ee9ea3191035957ae30e20c85ca98bfaecd5dd57c5066ef8589f7cb48b07c947"
+        }
+      ],
+      "note": "AmbientCG Travertine009 official get returned HTTP403; no bypass. Actual fallback is marble, not travertine."
+    }
+  },
+  "original_work": "Continuous architecture sectional walls, recessed window frames and single glass, real hinged door/millwork, oven/hob/sink/faucet, authored sculptural marble tables/bentwood chairs/cloth/curated accessories and neutral GI maps authored specifically for original source-plan slice. No donor apartment layout copied. Italian Flat generic sofa geometry adapted; no original textures used; source CC BY attribution maintained. All borrowed maps from verified official CC0 sources, adapted fabric and actual grout-free marble documented. No AmbientCG asset used.",
+  "full_extension_original_work": "Original authored coherent bedroom/bath/hall geometry and continuous architectural cutaway, using the same verified CC0 textures/CC BY sofa. No new external sources or donor architecture; two physical intersection fixes only in newly authored coverlet and vanity carcass."
+}

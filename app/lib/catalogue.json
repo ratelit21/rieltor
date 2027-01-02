@@ -15,10 +15,10 @@
     "finish": "Без отделки",
     "comment": "Сравним общую зону и отдельную спальню, хранение и свет у окон.",
     "demonstration": true,
-    "plan": "/images/plans/demo-two-room-c192e194a995.webp",
+    "plan": "/images/plans/demo-two-room-bdae6f0b5d70.webp",
     "planWidth": 1000,
     "planHeight": 569,
-    "planHash": "c192e194a99588b5e0a311fdf1e808be1fe3d83b7f61f5bdea474e52a9042694",
+    "planHash": "bdae6f0b5d707aa9566389712dd910eee863ad13d6588b449ea003b88e2a4e01",
     "lightModel": {
       "version": 1,
       "width": 1000,
@@ -277,7 +277,7 @@
             30.651
           ],
           "b": [
-            634.1,
+            782.5674329501916,
             30.651
           ],
           "exterior": true,
@@ -285,7 +285,7 @@
         },
         {
           "a": [
-            777.778,
+            926.2454329501916,
             30.651
           ],
           "b": [
@@ -450,11 +450,11 @@
         },
         {
           "a": [
-            634.1,
+            782.5674329501916,
             30.651
           ],
           "b": [
-            777.778,
+            926.2454329501916,
             30.651
           ],
           "exterior": true,
@@ -500,16 +500,7 @@
             337.644
           ],
           "exterior": true,
-          "openings": [
-            {
-              "from": 0,
-              "to": 1,
-              "sill": 0.85,
-              "head": 2.3,
-              "kind": "window",
-              "frame": 0.055
-            }
-          ]
+          "openings": []
         },
         {
           "a": [
@@ -613,8 +604,8 @@
           ]
         }
       ],
-      "assetHash": "c192e194a99588b5e0a311fdf1e808be1fe3d83b7f61f5bdea474e52a9042694",
-      "revision": "7dc4ebe09dbc9d1c206a1e795cc2a718a6371e7768097e2004f6282c871a6649"
+      "assetHash": "bdae6f0b5d707aa9566389712dd910eee863ad13d6588b449ea003b88e2a4e01",
+      "revision": "7aabcb24c1d0e686e54a8170eded04cea6c571fac315772991b9e1c4015c5ff4"
     },
     "source": {
       "filename": "two-room-import.png",

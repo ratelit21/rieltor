@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { House, MessageCircle } from "lucide-react";
 import { ContactButton } from "./contact-link";
 import { HomeLink } from "./home-link";
 import { SiteScenery } from "./site-scenery";
@@ -14,6 +15,7 @@ export function SiteHeader() {
   const sentinel = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [headerReady, setHeaderReady] = useState(false);
+  const [currentSection, setCurrentSection] = useState("");
   function navigateToSection(event: { preventDefault: () => void }, href: string) {
     if (href === "/kvartiry" && pathname === "/kvartiry") { cancelSectionNavigation(); return; }
     event.preventDefault();
@@ -63,15 +65,36 @@ export function SiteHeader() {
     observer.observe(target);
     return () => observer.disconnect();
   }, []);
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const sections = document.querySelectorAll("#about, #questions");
+    let observer: IntersectionObserver;
+    function observeSections() {
+      observer?.disconnect();
+      const top = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 16;
+      const bottom = Math.max(0, window.innerHeight - top - 1);
+      // Follow the section just below the sticky header, including manual scroll and Back.
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const id = entry.target.id;
+          setCurrentSection(current => entry.isIntersecting ? id : current === id ? "" : current);
+        }
+      }, { rootMargin: `-${top}px 0px -${bottom}px 0px` });
+      sections.forEach(section => observer.observe(section));
+    }
+    observeSections();
+    window.addEventListener("resize", observeSections);
+    return () => { observer.disconnect(); window.removeEventListener("resize", observeSections); };
+  }, [pathname]);
   return (
     <><div ref={sentinel} className="header-sentinel" aria-hidden="true" /><header className="site-header" data-scrolled={scrolled} data-ready={headerReady}>
       <div className="header-background" aria-hidden="true"><SiteScenery /></div>
-      <HomeLink className="brand" label="Имя Риелтора — главная"><span className="brand-name">Имя Риелтора</span><span className="brand-caption">Личный риелтор · Уфа</span></HomeLink>
+      <HomeLink className="brand" label="Имя Риелтора — главная"><House aria-hidden="true" /><span className="brand-text"><span className="brand-name">Имя Риелтора</span><span className="brand-caption">Личный риелтор · Уфа</span></span></HomeLink>
       <nav className="site-nav" aria-label="Основная навигация">
         <Link href="/kvartiry" onNavigate={event => navigateToSection(event, "/kvartiry")} aria-current={pathname.startsWith("/kvartiry") ? "page" : undefined}>Квартиры</Link>
-        {pathname === "/" ? <a href="#about" onClick={scrollToSection}>Обо мне</a> : <Link href="/#about" scroll={false} onNavigate={event => navigateToSection(event, "/#about")}>Обо мне</Link>}
-        {pathname === "/" ? <a href="#questions" onClick={scrollToSection}>Вопросы</a> : <Link href="/#questions" scroll={false} onNavigate={event => navigateToSection(event, "/#questions")}>Вопросы</Link>}
-        <ContactButton className="nav-contact">Связаться</ContactButton>
+        {pathname === "/" ? <a href="#about" aria-current={currentSection === "about" ? "location" : undefined} onClick={scrollToSection}>Обо мне</a> : <Link href="/#about" scroll={false} onNavigate={event => navigateToSection(event, "/#about")}>Обо мне</Link>}
+        {pathname === "/" ? <a href="#questions" aria-current={currentSection === "questions" ? "location" : undefined} onClick={scrollToSection}>Вопросы</a> : <Link href="/#questions" scroll={false} onNavigate={event => navigateToSection(event, "/#questions")}>Вопросы</Link>}
+        <ContactButton className="nav-contact"><MessageCircle aria-hidden="true" />Связаться</ContactButton>
       </nav>
     </header></>
   );

@@ -1,0 +1,40 @@
+{
+  "actual_glb_sha256": "3a8a20e25ff106766a6effd490270b0d721ddb6ccddda74f5dad294a083dbb92",
+  "actual_total_triangles": 176737,
+  "groups": {
+    "shell": {
+      "actual_GLB_triangles": 18636,
+      "actual_mesh_nodes": 104,
+      "out_of_range": 0,
+      "zero_area_triangles": 64,
+      "zero_uv_area_world_geometry_m2": 5.223944569710845e-10,
+      "coverage_pixels": 2023313,
+      "strict_interior_overlap_pixels": 0,
+      "max_overlap": 1,
+      "uv1_float_unquantized": true
+    },
+    "contents": {
+      "actual_GLB_triangles": 83575,
+      "actual_mesh_nodes": 256,
+      "out_of_range": 0,
+      "zero_area_triangles": 1472,
+      "zero_uv_area_world_geometry_m2": 1.3168528070756827e-08,
+      "coverage_pixels": 1935038,
+      "strict_interior_overlap_pixels": 0,
+      "max_overlap": 1,
+      "uv1_float_unquantized": true
+    },
+    "sofa": {
+      "actual_GLB_triangles": 48400,
+      "actual_mesh_nodes": 7,
+      "out_of_range": 0,
+      "zero_area_triangles": 16,
+      "zero_uv_area_world_geometry_m2": 0.0,
+      "coverage_pixels": 1338517,
+      "strict_interior_overlap_pixels": 0,
+      "max_overlap": 1,
+      "uv1_float_unquantized": true
+    }
+  },
+  "note": "Actual serialized GLB top-down UV1 raster; source geometry/UV0/material/transform identity of unchanged nodes separately verified in layout-receipt."
+}

@@ -1,0 +1,361 @@
+{
+  "scope": "West wall only; independent CPU exact GLB comparison and physical ray/UV validation; no live claim",
+  "pins": {
+    "originalPlan": "6b121ca704cf75752d786151d05ce67652ae9669bfba4e7b4966340700ba5a33",
+    "dccPlan": "9228332e8d5482779345f90ebf0a07582a93599a8bde9909f8cd11f7520f47d9",
+    "dccManifest": "a12636b3fae94baa89878e21c9b319603c94d6566ea3d7da97342a252a370683",
+    "dccAttribution": "4e5baa09e6aaf8a8a6e278095cf673ff2d3e71ae5c0284c369b737a7d8283958",
+    "plan": "876442e6bed3d5001d1173e25e07973a63d0339643f14f0ce974d80578fe6e01",
+    "image": "bdae6f0b5d707aa9566389712dd910eee863ad13d6588b449ea003b88e2a4e01",
+    "revision": "7aabcb24c1d0e686e54a8170eded04cea6c571fac315772991b9e1c4015c5ff4",
+    "solver": "1a3db6f5fa25f8163b44e799996c9439bebb19081f745f3d624f71541567b1c0",
+    "motion": "f5e6c0dfe0b759b3c814a55d05eaabbd2568cb1ec3b68f33d2a81a5e9dfced51",
+    "manifest": "0f4875297a0293a5e93ae7a0c4a25fb51f3c054ca24eaa413f08d463679101af",
+    "attribution": "14ca654fe5705fe5115cee77053406fe05b2c2182d4cd9d0518a62ce2b734877",
+    "receipt": "c829c8c5f7b1a823409e2e399ab3b1088f61159f822a14da479d626b760cc60b",
+    "master": "3a8a20e25ff106766a6effd490270b0d721ddb6ccddda74f5dad294a083dbb92",
+    "shell": "bb121b884e3136d417446688919bb927d7bb9539fe1c23bfebaeff97804d9d00",
+    "contents": "9f9e9974eaf78dbcff6ded00c23474a468dad5fac7baec2b30407debe4e48529",
+    "sofa": "81d0c87bfa2c9787ddfde95e1a358bcf589609280ebc7696c3dc4cb90291b509"
+  },
+  "unchangedNodes": 375,
+  "unchangedPrimitives": 386,
+  "unchangedAttributeArrays": 1535,
+  "changed": [
+    "architecture_west_continuous"
+  ],
+  "triangles": 176737,
+  "rays": [
+    {
+      "Blender_y_z_m": [
+        -2.2,
+        1
+      ],
+      "old_hit": false,
+      "new_hit": true,
+      "old": false,
+      "now": true
+    },
+    {
+      "Blender_y_z_m": [
+        -1.6,
+        1.5
+      ],
+      "old_hit": false,
+      "new_hit": true,
+      "old": false,
+      "now": true
+    },
+    {
+      "Blender_y_z_m": [
+        -1.2,
+        2.4
+      ],
+      "old_hit": false,
+      "new_hit": true,
+      "old": false,
+      "now": true
+    },
+    {
+      "Blender_y_z_m": [
+        -0.95,
+        1.5
+      ],
+      "old_hit": true,
+      "new_hit": true,
+      "old": true,
+      "now": true
+    },
+    {
+      "Blender_y_z_m": [
+        0,
+        1.5
+      ],
+      "old_hit": false,
+      "new_hit": false,
+      "old": false,
+      "now": false
+    },
+    {
+      "Blender_y_z_m": [
+        0,
+        0.5
+      ],
+      "old_hit": true,
+      "new_hit": true,
+      "old": true,
+      "now": true
+    },
+    {
+      "Blender_y_z_m": [
+        0,
+        2.5
+      ],
+      "old_hit": true,
+      "new_hit": true,
+      "old": true,
+      "now": true
+    },
+    {
+      "Blender_y_z_m": [
+        1.6,
+        1.5
+      ],
+      "old_hit": true,
+      "new_hit": true,
+      "old": true,
+      "now": true
+    }
+  ],
+  "uv1": {
+    "shell": {
+      "triangles": 18636,
+      "covered": 2023313,
+      "degenerate": 64,
+      "overlap": 0,
+      "outOfRange": 0
+    },
+    "contents": {
+      "triangles": 83575,
+      "covered": 1935038,
+      "degenerate": 1472,
+      "overlap": 0,
+      "outOfRange": 0
+    },
+    "sofa": {
+      "triangles": 48400,
+      "covered": 1338517,
+      "degenerate": 16,
+      "overlap": 0,
+      "outOfRange": 0
+    }
+  },
+  "decodedMaps": {
+    "shell": {
+      "sha": "99f44f134f6278ab51c235ed948c8172fba57cd3cd6e1cf03fc31c1234148674",
+      "protected": 1039167,
+      "changed": 546118,
+      "receivers": 43,
+      "independentProtectedPixels": 1039167,
+      "independentChangedProtectedPixels": 0
+    },
+    "contents": {
+      "sha": "8f5b036a4f4f1fac29d76e61ffea411ddd85dc82d08be5444dd24f231de01dca",
+      "protected": 1077742,
+      "changed": 337985,
+      "receivers": 168,
+      "independentProtectedPixels": 1077737,
+      "independentChangedProtectedPixels": 0
+    },
+    "sofa": {
+      "sha": "8e4c717c34aba8d1502f8797fb176880723747b915e509e62ea43b05ac28c08b",
+      "protected": 0,
+      "changed": 724202,
+      "receivers": 7,
+      "independentProtectedPixels": 0,
+      "independentChangedProtectedPixels": 0
+    }
+  },
+  "hull": {
+    "vertices": 201443,
+    "support": 134,
+    "maxOutside": 1.7763568394002505e-15
+  },
+  "files": [
+    {
+      "to": "assets/irradiance-shell.png",
+      "sha256": "bb121b884e3136d417446688919bb927d7bb9539fe1c23bfebaeff97804d9d00",
+      "bytes": 1125341
+    },
+    {
+      "to": "assets/irradiance-contents.png",
+      "sha256": "9f9e9974eaf78dbcff6ded00c23474a468dad5fac7baec2b30407debe4e48529",
+      "bytes": 1169785
+    },
+    {
+      "to": "assets/irradiance-sofa.png",
+      "sha256": "81d0c87bfa2c9787ddfde95e1a358bcf589609280ebc7696c3dc4cb90291b509",
+      "bytes": 1687441
+    },
+    {
+      "to": "support.mjs",
+      "sha256": "4d82e5db186f9cd34542f0da7f088d1420e19f6a059d09847b74dc8dde95c308",
+      "bytes": 8037
+    },
+    {
+      "to": "main.mjs",
+      "sha256": "410bf916da5257f1b9c88c2be08b13fb13c6420b7e09fc1e70f8bd3896d61383",
+      "bytes": 17271
+    },
+    {
+      "to": "scene.mjs",
+      "sha256": "d6a406378b3ff92edcc8fb425565d8a46e13799bd154bcee03b8fb6b5c8fc83b",
+      "bytes": 25504
+    },
+    {
+      "to": "motion.mjs",
+      "sha256": "f5e6c0dfe0b759b3c814a55d05eaabbd2568cb1ec3b68f33d2a81a5e9dfced51",
+      "bytes": 5738
+    },
+    {
+      "to": "optical.mjs",
+      "sha256": "01cfae2d9faa444e34017c86d9997def7f50870cee3814dc3eee262066a1a4c5",
+      "bytes": 3838
+    },
+    {
+      "to": "index.html",
+      "sha256": "a07dc20af85873754e2734cda8e910fac0c394570fb75e3f694063d0045e990c",
+      "bytes": 3371
+    },
+    {
+      "to": "style.css",
+      "sha256": "6fe1989a38c01ae3490e4af6d2898d594bbf7166add4cae293e18afcc19baca8",
+      "bytes": 4207
+    },
+    {
+      "to": "contract.mjs",
+      "sha256": "f12aca6dd9dff5c03dc36fc0aba8a1dec5480eff90cef3d1255ef5cf0107776a",
+      "bytes": 4608
+    },
+    {
+      "to": "plan-light.mjs",
+      "sha256": "1a3db6f5fa25f8163b44e799996c9439bebb19081f745f3d624f71541567b1c0",
+      "bytes": 13145
+    },
+    {
+      "to": "CREDITS.txt",
+      "sha256": "aa65687bf8b419cb26f28e0de9023e145e104f489b054edaf3d369a6b4a8bee4",
+      "bytes": 1367
+    },
+    {
+      "to": "assets/dcc-live-model.json",
+      "sha256": "9228332e8d5482779345f90ebf0a07582a93599a8bde9909f8cd11f7520f47d9",
+      "bytes": 10407
+    },
+    {
+      "to": "assets/dcc-attribution.json",
+      "sha256": "4e5baa09e6aaf8a8a6e278095cf673ff2d3e71ae5c0284c369b737a7d8283958",
+      "bytes": 20238
+    },
+    {
+      "to": "assets/live-model.json",
+      "sha256": "876442e6bed3d5001d1173e25e07973a63d0339643f14f0ce974d80578fe6e01",
+      "bytes": 10672
+    },
+    {
+      "to": "assets/full-manifest.json",
+      "sha256": "0f4875297a0293a5e93ae7a0c4a25fb51f3c054ca24eaa413f08d463679101af",
+      "bytes": 262558
+    },
+    {
+      "to": "assets/attribution.json",
+      "sha256": "14ca654fe5705fe5115cee77053406fe05b2c2182d4cd9d0518a62ce2b734877",
+      "bytes": 21005
+    },
+    {
+      "to": "assets/full-authoring-proof-receipt.json",
+      "sha256": "c829c8c5f7b1a823409e2e399ab3b1088f61159f822a14da479d626b760cc60b",
+      "bytes": 3192
+    },
+    {
+      "to": "assets/full-portable-validation.json",
+      "sha256": "df6dd2a559c5e0fc8884ac494a7ede998cfaedd0ab4c8fab68bbf35c4c9c2a48",
+      "bytes": 1341
+    },
+    {
+      "to": "assets/master.glb",
+      "sha256": "3a8a20e25ff106766a6effd490270b0d721ddb6ccddda74f5dad294a083dbb92",
+      "bytes": 11248736
+    },
+    {
+      "to": "fonts/OFL-Onest.txt",
+      "sha256": "7805ccc507e6dc0c0796f1afa4f03ad413a9d302a30a24f8dbeb1aeef07a6c17",
+      "bytes": 4383
+    },
+    {
+      "to": "fonts/Onest-variable.ttf",
+      "sha256": "966c5c29b4755da84b6854d5c21dd4eaa2420225d0e9874de602de176d4a9f31",
+      "bytes": 193056
+    },
+    {
+      "to": "vendor/THREE-LICENSE.txt",
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "bytes": 1081
+    },
+    {
+      "to": "vendor/three.core.js",
+      "sha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+      "bytes": 1474799
+    },
+    {
+      "to": "vendor/three.module.js",
+      "sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+      "bytes": 658900
+    },
+    {
+      "to": "vendor/environments/RoomEnvironment.js",
+      "sha256": "55f466192cc84298755a424c5e040345006b2ee1455589b3b54126c2ea4123f4",
+      "bytes": 4960
+    },
+    {
+      "to": "vendor/libs/ktx-parse.module.js",
+      "sha256": "f40c491f6c44dde511268121f778a0050e73b1a15fd844c1ae2c78c73213eafc",
+      "bytes": 19932
+    },
+    {
+      "to": "vendor/libs/meshopt_decoder.module.js",
+      "sha256": "d428e73a000057c6c94bfcedc3412d0c2dc14ca8800e88553aab05113ad2bf19",
+      "bytes": 29256
+    },
+    {
+      "to": "vendor/libs/zstddec.module.js",
+      "sha256": "5cbf818e842628a4464e748594a6deae18ceddda3c2f541e7b3a0ff5fc7611e2",
+      "bytes": 39754
+    },
+    {
+      "to": "vendor/loaders/GLTFLoader.js",
+      "sha256": "532ac726e120039acbcd6cf54328c57acbf7b438176afaa6951257126d11bff1",
+      "bytes": 119861
+    },
+    {
+      "to": "vendor/loaders/KTX2Loader.js",
+      "sha256": "468143c5e5e6a3103eb262963c80a19c0e1a6490df4b6cdf383420b59c450942",
+      "bytes": 37513
+    },
+    {
+      "to": "vendor/math/ColorSpaces.js",
+      "sha256": "cc35c01c793cd17ccded7bc8142abffd3ce0d60dd6de8d5d216983bd05aee262",
+      "bytes": 4290
+    },
+    {
+      "to": "vendor/utils/BufferGeometryUtils.js",
+      "sha256": "7bda2a8ba836b2bcf67cb938d4b9e1bb5d1b1bc616817103ed858c0b58296ce7",
+      "bytes": 39153
+    },
+    {
+      "to": "vendor/utils/SkeletonUtils.js",
+      "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f",
+      "bytes": 11535
+    },
+    {
+      "to": "vendor/utils/WorkerPool.js",
+      "sha256": "5ac7095fd566bc9ae48376055fd66edf27cb9ebbf9e1269dc206bfd4933ae9eb",
+      "bytes": 3110
+    },
+    {
+      "to": "vendor/libs/basis/README.md",
+      "sha256": "a578df416c1e0852e9c36a1cf91b4d28d91a251294f87ce610a3bc7ca4df15e0",
+      "bytes": 1388
+    },
+    {
+      "to": "vendor/libs/basis/basis_transcoder.js",
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "bytes": 57529
+    },
+    {
+      "to": "vendor/libs/basis/basis_transcoder.wasm",
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "bytes": 527333
+    }
+  ]
+}

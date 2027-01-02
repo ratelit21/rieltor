@@ -11,8 +11,8 @@ export function HomeCatalogue() {
   return (
     <section className="home-section home-catalogue" id="apartments" aria-labelledby="apartments-title">
       <div className="section-heading">
-        <div><h2 id="apartments-title">С чего начнём выбор</h2><p>Сравните демонстрационные планировки и условные цены.</p></div>
-        <SectionLink href="/kvartiry" className="button">Весь каталог</SectionLink>
+        <div><h2 id="apartments-title">Планировки</h2><p>{properties.length === 3 ? "3 демо-варианта" : `Демо-варианты: ${properties.length}`} · цены условные</p></div>
+        <SectionLink href="/kvartiry" className="underlined-link">Весь каталог</SectionLink>
       </div>
       <FilterForm districts={districts} />
       <div className="catalogue-list home-list">{properties.map((item, index) => <PropertyCard key={item.id} property={item} eager={index === 0} />)}</div>

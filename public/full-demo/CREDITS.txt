@@ -1,0 +1,9 @@
+Демо · изменённая условная планировка 55 м² · Не продаётся
+Flavio Della Tommasa, Italian Flat (CC BY); geometry adapted/decimated, materials newly authored; no source textures or donor layout used.
+https://download.blender.org/demo/cycles/flat-archiviz.blend
+https://creativecommons.org/licenses/by/
+Полный список источников, авторов и условий в assets/attribution.json
+Three.js 0.187.0 MIT · vendor/THREE-LICENSE.txt
+Onest OFL · fonts/OFL-Onest.txt
+Continuous architecture sectional walls, recessed window frames and single glass, real hinged door/millwork, oven/hob/sink/faucet, authored sculptural marble tables/bentwood chairs/cloth/curated accessories and neutral GI maps authored specifically for original source-plan slice. No donor apartment layout copied. Italian Flat generic sofa geometry adapted; no original textures used; source CC BY attribution maintained. All borrowed maps from verified official CC0 sources, adapted fabric and actual grout-free marble documented. No AmbientCG asset used.
+Original authored coherent bedroom/bath/hall geometry and continuous architectural cutaway, using the same verified CC0 textures/CC BY sofa. No new external sources or donor architecture; two physical intersection fixes only in newly authored coverlet and vanity carcass.

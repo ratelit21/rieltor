@@ -1,0 +1,71 @@
+@font-face{font-family:Onest;src:url('./fonts/Onest-variable.ttf') format('truetype');font-weight:100 900;font-display:swap}
+:root{--linen:#f2e3d0;--plum:#381e2a;--clay:#a34123;--muted:#6f5248;--rule:#a58a7880;--edge:3.6vw}
+*{box-sizing:border-box}
+body,h1,p{margin:0}
+body{background:var(--linen);color:var(--plum);font:450 14px/1.4 Onest,sans-serif}
+main{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+button,input{font:inherit;margin:0;color:inherit;cursor:pointer}
+button{border:0;background:none;min-height:44px;min-width:44px;padding:4px;display:flex;gap:7px;align-items:center;justify-content:center}
+button:disabled,input:disabled{opacity:.55;cursor:wait}
+button:enabled:hover,a:hover,#inspect[aria-pressed=true]{color:var(--clay)}
+:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+[aria-pressed=true] .start,[aria-pressed=false] .pause{display:none}
+.stage{display:grid;grid-template-columns:12% 76% 12%;align-items:center}
+.viewport{position:relative;height:52vw;grid-column:2;grid-row:1}
+#scene{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}
+#status{position:absolute;inset:50% 5% auto;text-align:center;color:var(--muted);overflow-wrap:anywhere;pointer-events:none}
+.meta{grid-column:1;grid-row:1;padding-left:var(--edge);align-self:start;margin-top:12vw}
+.meta:before{content:"";display:block;width:44px;height:2px;background:var(--clay);margin-bottom:10px}
+h1{font-size:clamp(13px,1vw,17px);font-weight:450}
+strong{display:block;font-size:clamp(26px,3vw,54px);font-weight:500;line-height:1.15;letter-spacing:-.05em;white-space:nowrap;margin:5px 0}
+.meta p,footer,.ticks,.clock-block p{color:var(--muted);font-size:13px}
+.orbit-tools{display:flex;flex-direction:column;align-items:center;gap:5px;padding-right:2vw}
+.orbit-tools button{font-size:13px}
+#play{flex-direction:column}
+#play svg{width:24px;height:24px}
+#in,#reset{border-top:1px solid var(--rule)}
+.day,footer{margin:0 var(--edge)}
+.day{display:grid;grid-template-columns:auto 1fr auto;gap:4vw;align-items:center;border-top:1px solid var(--rule);padding:12px 0 16px}
+.clock-block{display:flex;align-items:center;gap:14px}
+.clock-block svg{color:var(--clay)}
+output,.ticks{font-variant-numeric:tabular-nums}
+output{font-size:clamp(36px,3.8vw,64px);letter-spacing:-.055em;font-weight:500;line-height:1.1}
+#time{width:100%;height:44px;display:block;accent-color:var(--clay)}
+.ticks{display:flex;justify-content:space-between;margin-top:-3px;pointer-events:none}
+#day{font-weight:550;min-width:168px;justify-content:flex-start;gap:12px}
+#day svg{background:var(--clay);color:var(--linen);border-radius:50%;width:40px;height:40px;padding:4px}
+footer{display:flex;justify-content:space-between;gap:16px;padding-bottom:18px}
+a{color:inherit;text-underline-offset:3px}
+@media(max-width:1000px){
+  :root{--edge:5vw}
+  .stage{display:contents}
+  .viewport{height:74vw}
+  .meta,.orbit-tools{margin:0 var(--edge);padding:0;display:flex;align-items:center;justify-content:space-between;width:calc(100% - 2 * var(--edge))}
+  .meta{padding-bottom:12px}
+  .meta:before{display:none}
+  strong{display:inline;font-size:inherit;letter-spacing:0;font-weight:600}
+  .orbit-tools{order:2;flex-direction:row;border-top:1px solid var(--rule);gap:0;flex-wrap:wrap}
+  #play{flex-direction:row}
+  #in,#reset{border-top:0}
+  footer{order:3;margin-top:18px}
+}
+@media(max-width:760px){
+  .viewport{height:105vw}
+  .day{grid-template-columns:1fr auto;gap:4px 12px}
+  .track{grid-row:2;grid-column:1/-1}
+  .clock-block{display:block}
+  .clock-block svg,.clock-block br{display:none}
+  .clock-block p{margin-top:3px}
+  #day{min-width:146px;font-size:13px;gap:8px}
+  #day svg{width:34px;height:34px}
+  .meta p,.ticks,footer{font-size:12px}
+  footer{flex-direction:column;gap:10px}
+}
+@media(max-width:370px){
+  .meta{display:block}
+  #play span{display:none}
+}
+.diagnostic .meta,.diagnostic .orbit-tools,.diagnostic .day,.diagnostic footer{display:none}
+.diagnostic main,.diagnostic .stage,.diagnostic .viewport{display:block;min-height:0;height:auto}

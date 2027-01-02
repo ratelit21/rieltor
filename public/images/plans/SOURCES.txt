@@ -16,3 +16,9 @@ https://www.innerscene.com/tools/library/drawings/two-bedroom-apartment-80-m2-d5
 
 All catalogue entries are demonstration records. Prices, districts, completion
 and orientation are illustrative; these drawings are not actual sale listings.
+
+Adapted conditional 55 m² demonstration (2027-01-02), derived from the CC0 Innerscene one-bedroom drawing above.
+Original /images/plans/demo-two-room-c192e194a995.webp SHA256 c192e194a99588b5e0a311fdf1e808be1fe3d83b7f61f5bdea474e52a9042694.
+Derivative /images/plans/demo-two-room-bdae6f0b5d70.webp SHA256 bdae6f0b5d707aa9566389712dd910eee863ad13d6588b449ea003b88e2a4e01.
+North bedroom window shifted +1.55 m to x=2.95–4.45 m, sill 0.85 m, head 2.30 m. East bathroom window replaced by solid wall. East bedroom window unchanged.
+The dining shift and 1.15 m cutaway are 3D only. The full 2.70 m partition and all other plan geometry are unchanged. This is an adaptation, not the original DXF.

@@ -3,5 +3,5 @@ import { AboutRealtor, HomeCatalogue, HomeQuestions, HomeContact } from "./home-
 import { PageCanvas } from "./components/page-canvas";
 
 export default function HomePage() {
-  return <PageCanvas entrance><main id="main" className="home-page"><Hero /><HomeCatalogue /><AboutRealtor /><HomeQuestions /><HomeContact /></main></PageCanvas>;
+  return <PageCanvas entrance={false}><main id="main" className="home-page"><Hero /><HomeCatalogue /><AboutRealtor /><HomeQuestions /><HomeContact /></main></PageCanvas>;
 }

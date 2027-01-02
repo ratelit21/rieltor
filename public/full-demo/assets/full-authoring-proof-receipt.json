@@ -1,0 +1,157 @@
+{
+  "scope": "Full exact source 55m2 / four-room authored sectional proof only. Actual Cycles artwork, not WebGL acceptance.",
+  "home_camera": "orthographic yaw=-17 from source south, elev28",
+  "source_sun_vectors_blender": {
+    "08": [
+      -0.8159430870941085,
+      -0.39408075826642947,
+      0.42300973344296955
+    ],
+    "14": [
+      -0.013480501335253652,
+      0.533360128041656,
+      0.8457808358526514
+    ],
+    "18": [
+      0.807215534033376,
+      0.31299293066952466,
+      0.5004382871610477
+    ]
+  },
+  "source_sun_intensity": 5.1,
+  "sun_colors_preview_only": {
+    "08": [
+      1,
+      0.8,
+      0.58
+    ],
+    "14": [
+      1,
+      0.94,
+      0.83
+    ],
+    "18": [
+      1,
+      0.78,
+      0.54
+    ]
+  },
+  "world": 0.204,
+  "neutral_fill_multiplier": 0.125,
+  "optical_shell_meshes": 30,
+  "source_plan_sha256": "9228332e8d5482779345f90ebf0a07582a93599a8bde9909f8cd11f7520f47d9",
+  "visible_geometry_bounds_blender_m": [
+    [
+      -5.004003524780273,
+      -2.7498183250427246,
+      -0.20999999344348907
+    ],
+    [
+      5.004003524780273,
+      2.754183530807495,
+      2.700000047683716
+    ]
+  ],
+  "projected_wh_m": [
+    11.171100271993904,
+    6.411248490214348
+  ],
+  "renders": [
+    {
+      "file": "full-final-exact08-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "ortho_scale": 15.623916625976562,
+      "target": [
+        0.030128266662359238,
+        0.09872803837060928,
+        1.1902083158493042
+      ],
+      "yaw_elev": [
+        -17,
+        28
+      ],
+      "time": "08",
+      "samples": 24
+    },
+    {
+      "file": "full-final-east.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "ortho_scale": 15.623916625976562,
+      "target": [
+        0.030128266662359238,
+        0.09872803837060928,
+        1.1902083158493042
+      ],
+      "yaw_elev": [
+        90,
+        28
+      ],
+      "time": "08",
+      "samples": 24
+    },
+    {
+      "file": "full-final-exact14-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "ortho_scale": 15.623916625976562,
+      "target": [
+        0.030128266662359238,
+        0.09872803837060928,
+        1.1902083158493042
+      ],
+      "yaw_elev": [
+        -17,
+        28
+      ],
+      "time": "14",
+      "samples": 24
+    },
+    {
+      "file": "full-final-exact18-1440x900.png",
+      "viewport": [
+        1440,
+        900
+      ],
+      "ortho_scale": 15.623916625976562,
+      "target": [
+        0.030128266662359238,
+        0.09872803837060928,
+        1.1902083158493042
+      ],
+      "yaw_elev": [
+        -17,
+        28
+      ],
+      "time": "18",
+      "samples": 24
+    },
+    {
+      "file": "full-final-top.png",
+      "viewport": [
+        1200,
+        820
+      ],
+      "ortho_scale": 12.5,
+      "target": [
+        0.030128266662359238,
+        0.09872803837060928,
+        1.1902083158493042
+      ],
+      "yaw_elev": [
+        0,
+        87
+      ],
+      "time": "14",
+      "samples": 24
+    }
+  ],
+  "disclosure": "Original actual optical full shell and true changing source vectors; illustrative authoring temperature/tone, no sunlight baked. No actual WebGL timings yet."
+}
