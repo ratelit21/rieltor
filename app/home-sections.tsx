@@ -23,10 +23,10 @@ export function HomeCatalogue() {
 export function AboutRealtor() {
   return (
     <section className="home-section about-section" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">Обо мне</h2>
       <div className="about-panel">
         <div className="about-copy">
-          <p className="eyebrow">Обо мне</p>
-          <h2 id="about-title">Выбирать дом хочется спокойно.<br />Я за такой подход.</h2>
+          <p className="about-statement">Выбирать дом хочется спокойно.<br />Я за такой подход.</p>
           <p className="about-lead">За каждой планировкой — ваша повседневная жизнь. Где пить кофе утром, работать в тишине, собираться всей семьёй.</p>
           <p>Поэтому начнём с вас: что важно, к чему привыкли и что хочется изменить. А потом разберём квартиры — без спешки и непонятных терминов.</p>
           <div className="about-signature"><span className="brand-name">Имя Риелтора</span><span>Ваш риелтор по новостройкам Уфы</span></div>
@@ -53,7 +53,11 @@ const questions = [
 export function HomeQuestions() {
   return (
     <section className="home-section faq-section" id="questions" aria-labelledby="questions-title">
-      <header className="faq-heading"><p className="eyebrow">Вопросы и ответы</p><h2 id="questions-title">Можно просто спросить.</h2><p>Не нужно заранее разбираться в недвижимости, чтобы начать выбирать свой дом.</p></header>
+      <h2 id="questions-title">Вопросы и ответы</h2>
+      <div className="faq-heading">
+        <p className="faq-lead">Можно просто спросить.</p>
+        <p>Не нужно заранее разбираться в недвижимости, чтобы начать выбирать свой дом.</p>
+      </div>
       <div className="faq-list">{questions.map((item, index) => <details className="faq-item" key={item.title} open={index === 0 || undefined}><summary><h3>{item.title}</h3><ChevronDown aria-hidden="true" /></summary><p>{item.answer}</p></details>)}</div>
     </section>
   );
